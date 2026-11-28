@@ -51,31 +51,42 @@ const lessonSectionSchema = z.object({
   sourceIds: z.array(z.string()).min(1).max(12)
 })
 
+const questionFields = z.object({
+  prompt: z.string().min(1).max(6000),
+  referenceAnswer: z.string().min(1).max(8000),
+  rubric: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(64),
+        criterion: z.string().min(1).max(500),
+        maxScore: z.number().int().min(1).max(100)
+      })
+    )
+    .min(1)
+    .max(6),
+  sourceIds: z.array(z.string()).min(1).max(12)
+})
+
 export const lessonSchema = z.object({
   concepts: z.array(lessonSectionSchema).min(1).max(12),
   examples: z.array(lessonSectionSchema).min(1).max(12),
   questions: z
     .array(
-      z.object({
+      questionFields.extend({
         knowledgePointId: z.string(),
-        kind: z.enum(['concept', 'practice']),
-        prompt: z.string().min(1).max(6000),
-        referenceAnswer: z.string().min(1).max(8000),
-        rubric: z
-          .array(
-            z.object({
-              id: z.string().min(1).max(64),
-              criterion: z.string().min(1).max(500),
-              maxScore: z.number().int().min(1).max(100)
-            })
-          )
-          .min(1)
-          .max(6),
-        sourceIds: z.array(z.string()).min(1).max(12)
+        kind: z.enum(['concept', 'practice'])
       })
     )
     .min(2)
     .max(12)
+})
+
+const focusedSection = lessonSectionSchema.omit({ knowledgePointId: true })
+export const focusedLessonSchema = z.object({
+  concepts: z.array(focusedSection).min(2).max(12),
+  example: focusedSection,
+  conceptQuestion: questionFields,
+  practiceQuestion: questionFields
 })
 
 export const assessmentSchema = z.object({
@@ -153,7 +164,7 @@ ${JSON.stringify(z.toJSONSchema(options.schema, { target: 'draft-07' }))}
       const providerStatus = APICallError.isInstance(error)
         ? error.statusCode
         : undefined
-      const lessonIssue =
+      const coverageIssue =
         error instanceof CitationValidationError ||
         (error instanceof TutorError && error.code === 'INVALID_LESSON_OUTPUT')
           ? error.message
@@ -185,7 +196,7 @@ ${JSON.stringify(z.toJSONSchema(options.schema, { target: 'draft-07' }))}
         }),
         ...(issues?.length && { issues }),
         ...(providerStatus !== undefined && { providerStatus }),
-        ...(lessonIssue && { lessonIssue })
+        ...(coverageIssue && { coverageIssue })
       })
       if (error instanceof TutorError && error.code === 'INSUFFICIENT_EVIDENCE')
         throw error
@@ -221,8 +232,8 @@ ${JSON.stringify(z.toJSONSchema(options.schema, { target: 'draft-07' }))}
         'The previous result failed validation. Recheck coverage, IDs, required sections, and rubric totals. Use only IDs supplied in the input.'
       if (issues?.length)
         correction += ` Correct these schema violations: ${JSON.stringify(issues)}.`
-      if (lessonIssue)
-        correction += ` Correct this lesson validation error: ${lessonIssue}`
+      if (coverageIssue)
+        correction += ` Correct this validation error: ${coverageIssue}`
       continue
     }
     await options.ensureActive?.()

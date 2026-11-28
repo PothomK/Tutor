@@ -12,6 +12,57 @@ export interface PlanningNote {
   sourceIds: string[]
 }
 
+/** The notes already contain model-extracted topics and original source IDs. */
+export function buildDetailedRoute(
+  notes: PlanningNote[],
+  orderedSourceIds: string[],
+  title: string,
+  locale: string
+) {
+  const sourceOrder = new Map(orderedSourceIds.map((id, index) => [id, index]))
+  const ordered = notes
+    .map(note => ({
+      note,
+      position: note.sourceIds.reduce(
+        (first, id) => Math.min(first, sourceOrder.get(id) ?? Infinity),
+        Infinity
+      )
+    }))
+    .sort((left, right) => left.position - right.position)
+    .map(entry => entry.note)
+
+  const chapterCount = Math.min(
+    notes.length,
+    24,
+    Math.max(14, Math.ceil(notes.length / 3))
+  )
+  const chapters = Array.from({ length: chapterCount }, (_, index) => {
+    const group = ordered.slice(
+      Math.floor((index * ordered.length) / chapterCount),
+      Math.floor(((index + 1) * ordered.length) / chapterCount)
+    )
+    return {
+      title: group
+        .slice(0, 2)
+        .map(note => note.title)
+        .join(locale === 'zh-CN' ? ' / ' : ' and ')
+        .slice(0, 180),
+      summary: group.map(note => note.summary.slice(0, 230)).join('\n\n'),
+      objectives: group.map(note =>
+        locale === 'zh-CN' ? `解释${note.title}` : `Explain ${note.title}`
+      ),
+      knowledgePoints: group.map(note => ({
+        title: note.title,
+        topicIds: [note.id]
+      }))
+    }
+  })
+  return {
+    title: `${title.slice(0, 135)}${locale === 'zh-CN' ? ' · 精读课' : ' · In-depth course'}`,
+    chapters
+  }
+}
+
 export const PLANNING_COMPACTION_VERSION = 'tutor-planning-compaction-v1'
 export const PLANNING_TOKEN_BUDGET = 16_000
 export const PLANNING_TOPIC_LIMIT = 80

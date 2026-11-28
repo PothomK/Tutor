@@ -5,6 +5,7 @@ import type { z } from 'zod'
 import { countTokens } from '../chunking'
 import { TutorError } from '../errors'
 import {
+  buildDetailedRoute,
   COMPACTION_BATCH_TOKEN_BUDGET,
   compactPlanningNotes,
   PLANNING_TOKEN_BUDGET,
@@ -70,6 +71,24 @@ beforeEach(() => {
 })
 
 describe('bounded planning compaction', () => {
+  it('keeps each extracted topic teachable in original source order', () => {
+    const input = notes(72)
+    const route = buildDetailedRoute(
+      [...input].reverse(),
+      input.map(note => note.sourceIds[0]),
+      'Reference document',
+      'en'
+    )
+    expect(route.chapters).toHaveLength(24)
+    expect(
+      route.chapters.every(chapter => chapter.knowledgePoints.length === 3)
+    ).toBe(true)
+    expect(
+      route.chapters.flatMap(chapter =>
+        chapter.knowledgePoints.flatMap(point => point.topicIds)
+      )
+    ).toEqual(input.map(note => note.id))
+  })
   it.each(['before', 'during'])(
     'stops when the course is deleted %s compaction without saving a checkpoint',
     async when => {

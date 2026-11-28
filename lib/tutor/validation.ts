@@ -25,7 +25,7 @@ export function validateRoute(
 
 export function validateLesson(
   value: z.infer<typeof lessonSchema>,
-  points: KnowledgePoint[],
+  points: (KnowledgePoint & { minConcepts?: number })[],
   evidence: Pick<RetrievedChunk, 'id'>[]
 ) {
   const pointIds = new Set(points.map(point => point.id))
@@ -40,11 +40,12 @@ export function validateLesson(
   }
   for (const point of points) {
     if (
-      !value.concepts.some(item => item.knowledgePointId === point.id) ||
+      value.concepts.filter(item => item.knowledgePointId === point.id).length <
+        (point.minConcepts ?? 1) ||
       !value.examples.some(item => item.knowledgePointId === point.id)
     )
       throw new TutorError(
-        'Missing concept or worked example',
+        `Missing concept or worked example for ${point.id}. Include at least ${point.minConcepts ?? 1} concept section(s) and a worked example for this point.`,
         'INVALID_LESSON_OUTPUT'
       )
     for (const kind of ['concept', 'practice'] as const) {

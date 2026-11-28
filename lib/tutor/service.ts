@@ -9,12 +9,17 @@ import { embedTexts, getEmbeddingIndexKey } from './embeddings'
 import { safeTutorError, TutorError } from './errors'
 import {
   assessmentSchema,
+  focusedLessonSchema,
   generateTutorObject,
   lessonSchema,
   routeSchema,
   topicBatchSchema
 } from './generation'
-import { compactPlanningNotes, type PlanningNote } from './planning'
+import {
+  buildDetailedRoute,
+  compactPlanningNotes,
+  type PlanningNote
+} from './planning'
 import { prepareDocument } from './preparation'
 import * as repository from './repository'
 import { retrieveEvidenceWithTrace } from './retrieval'
@@ -248,27 +253,47 @@ export async function processCourse({ userId, courseId }: CourseJob) {
         await repository.updateCourse(userId, courseId, { planningNotes })
       }
     })
+    const detailed = chunks.length >= 200 && planningNotes.length >= 24
+    const topics = planningNotes.map((note, index) => ({
+      ...note,
+      id: `t${index + 1}`
+    }))
     await requireExistingCourse(userId, courseId)
-    const plan = await generateTutorObject({
-      schema: routeSchema,
-      ensureActive: () => requireExistingCourse(userId, courseId),
-      task: 'plan',
-      locale: course.locale,
-      prompt:
-        'Organize ALL supplied topic IDs into a coherent learning route. Respect prerequisites, the learning goal and self-reported level. Prefer 3-8 manageable chapters when the material supports it, 1-4 knowledge points per chapter. A short document may need only 1 chapter. Every topicId must be covered at least once, combining related topics where appropriate. Do not invent additional topics. Objectives describe observable abilities. Self-reported level is not measured mastery.',
-      data: {
-        goal: course.goal,
-        level: course.level,
-        topics: planningNotes.map(({ sourceIds: _sourceIds, ...note }) => note)
-      },
-      validate: value =>
-        validateRoute(
-          value,
-          planningNotes.map(note => note.id)
+    const plan = detailed
+      ? buildDetailedRoute(
+          topics,
+          chunks.map(chunk => chunk.id),
+          documents.length === 1
+            ? documents[0].filename.replace(/\.[^.]+$/, '')
+            : course.goal,
+          course.locale
         )
-    })
+      : await generateTutorObject({
+          schema: routeSchema,
+          ensureActive: () => requireExistingCourse(userId, courseId),
+          task: 'plan',
+          locale: course.locale,
+          prompt:
+            'Organize ALL supplied topic IDs into a coherent learning route. Respect prerequisites, the learning goal and self-reported level. Prefer 3-8 manageable chapters when the material supports it, 1-4 knowledge points per chapter. A short document may need only 1 chapter. Every topicId must be covered at least once, combining related topics where appropriate. Do not invent additional topics. Objectives describe observable abilities. Self-reported level is not measured mastery.',
+          data: {
+            goal: course.goal,
+            level: course.level,
+            topics: topics.map(({ id, title, summary }) => ({
+              id,
+              title,
+              summary
+            }))
+          },
+          validate: value =>
+            validateRoute(
+              value,
+              topics.map(topic => topic.id)
+            )
+        })
     await requireExistingCourse(userId, courseId)
-    const byId = new Map(planningNotes.map(note => [note.id, note]))
+    const byId = new Map(
+      topics.map((topic, index) => [topic.id, planningNotes[index]])
+    )
     await repository.saveCoursePlan(userId, courseId, {
       title: plan.title,
       chapters: plan.chapters.map((chapter, position) => ({
@@ -319,19 +344,33 @@ export async function processChapter({
       error: null
     })
     const evidenceByPoint = new Map<string, RetrievedChunk[]>()
+    const minimumConcepts = new Map<string, number>()
     for (const point of chapter.knowledgePoints) {
       await requireExistingCourse(userId, courseId)
+      const assignedIds = [...new Set(point.sourceIds)]
+      const detailed = assignedIds.length >= 6
+      const anchorCount = Math.min(8, assignedIds.length)
+      const anchorIds = detailed
+        ? Array.from(
+            { length: anchorCount },
+            (_, index) =>
+              assignedIds[
+                Math.round(
+                  (index * (assignedIds.length - 1)) / (anchorCount - 1)
+                )
+              ]
+          )
+        : assignedIds.slice(0, 2)
       const result = await retrieveEvidenceWithTrace({
         userId,
         courseId,
         ensureActive: () => requireExistingCourse(userId, courseId),
         query: `${chapter.title} ${point.title}`,
-        anchorIds: point.sourceIds.slice(0, 2),
-        limit: 4,
-        contextTokenBudget: Math.max(
-          2000,
-          Math.floor(10000 / chapter.knowledgePoints.length)
-        )
+        anchorIds,
+        limit: detailed ? 10 : 4,
+        contextTokenBudget: detailed
+          ? 6000
+          : Math.max(2000, Math.floor(10000 / chapter.knowledgePoints.length))
       })
       if (!result.chunks.length)
         throw new TutorError(
@@ -340,6 +379,15 @@ export async function processChapter({
           422
         )
       evidenceByPoint.set(point.id, result.chunks)
+      const returnedAnchors = new Set(
+        result.chunks
+          .filter(chunk => anchorIds.includes(chunk.id))
+          .map(chunk => chunk.parentId)
+      )
+      minimumConcepts.set(
+        point.id,
+        detailed && returnedAnchors.size >= 3 ? 2 : 1
+      )
       console.info('[Tutor] Retrieval', {
         courseId,
         chapterId,
@@ -368,6 +416,7 @@ export async function processChapter({
       const inputPoints = points.map((point, index) => ({
         id: `k${index + 1}`,
         title: point.title,
+        minConcepts: minimumConcepts.get(point.id) ?? 1,
         sourceIds: (evidenceByPoint.get(point.id) ?? []).map(
           chunk => sourceIds.get(chunk.id)!
         )
@@ -380,13 +429,10 @@ export async function processChapter({
       const originalSourceIds = new Map(
         [...sourceIds].map(([id, alias]) => [alias, id])
       )
-      const result = await generateTutorObject({
-        schema: lessonSchema,
+      const common = {
         ensureActive: () => requireExistingCourse(userId, courseId),
         task: 'lesson',
         locale: course.locale,
-        prompt:
-          'Teach the requested knowledge points in this chapter using the supplied evidence. For each point, return one explanation in concepts, one step-by-step worked example in examples, and exactly two questions: one with kind "concept" and one with kind "practice". Label invented scenarios as teaching examples. Copy the supplied knowledgePointId and evidence sourceIds verbatim. Cite only sources that support the content. Adapt examples to the goal and baseline level. Put the answer in referenceAnswer, separate from the public prompt. For each question use unique rubric criterion IDs and allocate exactly 100 total points (for example, two criteria worth 60 and 40 points).',
         data: {
           title: chapter.title,
           goal: course.goal,
@@ -394,9 +440,52 @@ export async function processChapter({
           objectives: chapter.objectives,
           knowledgePoints: inputPoints,
           evidence: inputSources
-        },
-        validate: value => validateLesson(value, inputPoints, inputSources)
-      })
+        }
+      }
+      const teachingPrompt =
+        'Teach with the supplied excerpts. Explain how mechanisms work, when they apply, and any trade-offs, exceptions, or failure modes supported by the sources. Draw on distinct assigned excerpts where they contribute different details. Include a step-by-step worked example and label invented scenarios as teaching examples. Every concept, example, and question needs a sourceIds array using IDs copied verbatim from supporting evidence. Match the goal and level. Keep solutions in referenceAnswer. Use unique rubric criterion IDs and allocate exactly 100 total points per question.'
+      const point = inputPoints[0]
+      function attachPoint(
+        value: ReturnType<typeof focusedLessonSchema.parse>
+      ) {
+        return {
+          concepts: value.concepts.map(section => ({
+            ...section,
+            knowledgePointId: point.id
+          })),
+          examples: [{ ...value.example, knowledgePointId: point.id }],
+          questions: [
+            {
+              ...value.conceptQuestion,
+              knowledgePointId: point.id,
+              kind: 'concept' as const
+            },
+            {
+              ...value.practiceQuestion,
+              knowledgePointId: point.id,
+              kind: 'practice' as const
+            }
+          ]
+        }
+      }
+      const result =
+        points.length === 1 && point.minConcepts > 1
+          ? attachPoint(
+              await generateTutorObject({
+                ...common,
+                schema: focusedLessonSchema,
+                prompt: `${teachingPrompt} Teach the single supplied point in at least two distinct concept sections. Return one worked example, one conceptQuestion that checks understanding, and one practiceQuestion that applies the material.`,
+                validate: value =>
+                  validateLesson(attachPoint(value), inputPoints, inputSources)
+              })
+            )
+          : await generateTutorObject({
+              ...common,
+              schema: lessonSchema,
+              prompt: `${teachingPrompt} For every knowledge point, include a concept section, a worked example, one question with kind "concept", and one with kind "practice". Copy each point's id into knowledgePointId.`,
+              validate: value =>
+                validateLesson(value, inputPoints, inputSources)
+            })
       const restoreIds = <
         T extends { knowledgePointId: string; sourceIds: string[] }
       >(
@@ -412,26 +501,37 @@ export async function processChapter({
         questions: result.questions.map(restoreIds)
       }
     }
-    let lesson
-    try {
-      lesson = await generateLesson(chapter.knowledgePoints)
-    } catch (error) {
-      if (
-        !(error instanceof TutorError) ||
-        error.code !== 'GENERATION_FAILED' ||
-        chapter.knowledgePoints.length < 2
-      )
-        throw error
-      // Smaller requests relax the coverage burden without publishing a
-      // partially generated chapter if a later knowledge point fails.
-      lesson = { concepts: [], examples: [], questions: [] } as Awaited<
-        ReturnType<typeof generateLesson>
-      >
-      for (const point of chapter.knowledgePoints) {
-        const part = await generateLesson([point])
-        lesson.concepts.push(...part.concepts)
-        lesson.examples.push(...part.examples)
-        lesson.questions.push(...part.questions)
+    const lesson: Awaited<ReturnType<typeof generateLesson>> = {
+      concepts: [],
+      examples: [],
+      questions: []
+    }
+    const batchSize = chapter.knowledgePoints.some(
+      point => point.sourceIds.length >= 6
+    )
+      ? 1
+      : Math.max(1, chapter.knowledgePoints.length)
+    function append(part: typeof lesson) {
+      lesson.concepts.push(...part.concepts)
+      lesson.examples.push(...part.examples)
+      lesson.questions.push(...part.questions)
+    }
+    for (
+      let index = 0;
+      index < chapter.knowledgePoints.length;
+      index += batchSize
+    ) {
+      const points = chapter.knowledgePoints.slice(index, index + batchSize)
+      try {
+        append(await generateLesson(points))
+      } catch (error) {
+        if (
+          !(error instanceof TutorError) ||
+          error.code !== 'GENERATION_FAILED' ||
+          points.length < 2
+        )
+          throw error
+        for (const point of points) append(await generateLesson([point]))
       }
     }
     await requireExistingCourse(userId, courseId)

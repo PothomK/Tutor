@@ -575,6 +575,84 @@ describe('Tutor chapter generation', () => {
       ['point-b', 'source-b']
     ])
   })
+
+  it('samples anchors across a broad topic and requires more than one concept section', async () => {
+    const current = await mocks.getStoredChapter()
+    const assigned = Array.from({ length: 16 }, (_, index) => ({
+      ...source,
+      id: `source-${index}`,
+      parentId: `parent-${index}`
+    }))
+    mocks.getStoredChapter.mockResolvedValue({
+      ...current,
+      status: 'pending',
+      knowledgePoints: [
+        {
+          id: 'point-a',
+          title: 'Atomicity',
+          sourceIds: assigned.map(chunk => chunk.id)
+        }
+      ]
+    })
+    mocks.retrieveEvidenceWithTrace.mockImplementation(async options => ({
+      chunks: assigned.filter(chunk => options.anchorIds.includes(chunk.id)),
+      trace: {}
+    }))
+    mocks.generateTutorObject.mockImplementation(async options => {
+      const [point] = options.data.knowledgePoints
+      expect(point.minConcepts).toBe(2)
+      const section = {
+        title: 'Atomicity',
+        explanation: 'An explanation.',
+        sourceIds: [point.sourceIds[0]]
+      }
+      const draft = {
+        ...question,
+        sourceIds: section.sourceIds
+      }
+      const lesson = {
+        example: section,
+        conceptQuestion: draft,
+        practiceQuestion: draft,
+        concepts: [
+          section,
+          {
+            ...section,
+            title: 'Trade-offs',
+            sourceIds: [point.sourceIds.at(-1)]
+          }
+        ]
+      }
+      expect(
+        options.schema.safeParse({ ...lesson, concepts: [section] }).success
+      ).toBe(false)
+      const format = options.schema.parse(lesson)
+      options.validate(format)
+      return format
+    })
+    await processChapter({
+      userId: 'alice',
+      courseId: 'course-a',
+      chapterId: 'chapter-a'
+    })
+    const [retrieval] = mocks.retrieveEvidenceWithTrace.mock.lastCall!
+    expect(retrieval.anchorIds).toHaveLength(8)
+    expect(retrieval.anchorIds[0]).toBe('source-0')
+    expect(retrieval.anchorIds[7]).toBe('source-15')
+    const [, , , patch] = mocks.updateChapter.mock.lastCall!
+    expect(
+      patch.questions.map((item: StoredQuestion) => [
+        item.kind,
+        item.knowledgePointId
+      ])
+    ).toEqual([
+      ['concept', 'point-a'],
+      ['practice', 'point-a']
+    ])
+    expect(
+      patch.content.sources.map((entry: RetrievedChunk) => entry.id)
+    ).toEqual(['source-0', 'source-15'])
+  })
 })
 
 describe('Tutor jobs cancelled by course deletion', () => {
