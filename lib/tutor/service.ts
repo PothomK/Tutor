@@ -318,7 +318,7 @@ export async function processChapter({
       status: 'generating',
       error: null
     })
-    const evidence = new Map<string, RetrievedChunk>()
+    const evidenceByPoint = new Map<string, RetrievedChunk[]>()
     for (const point of chapter.knowledgePoints) {
       await requireExistingCourse(userId, courseId)
       const result = await retrieveEvidenceWithTrace({
@@ -339,7 +339,7 @@ export async function processChapter({
           'INSUFFICIENT_EVIDENCE',
           422
         )
-      for (const chunk of result.chunks) evidence.set(chunk.id, chunk)
+      evidenceByPoint.set(point.id, result.chunks)
       console.info('[Tutor] Retrieval', {
         courseId,
         chapterId,
@@ -347,34 +347,93 @@ export async function processChapter({
         ...result.trace
       })
     }
-    const sources = [...evidence.values()]
+    const sources = [
+      ...new Map(
+        [...evidenceByPoint.values()].flat().map(chunk => [chunk.id, chunk])
+      ).values()
+    ]
     await requireExistingCourse(userId, courseId)
-    const lesson = await generateTutorObject({
-      schema: lessonSchema,
-      ensureActive: () => requireExistingCourse(userId, courseId),
-      task: 'lesson',
-      locale: course.locale,
-      prompt:
-        'Teach this chapter from the supplied evidence. For EVERY knowledge point include a clear conceptual explanation and at least one worked example. Explain the example step by step and label invented scenarios as teaching examples. Create exactly TWO unanswered questions per point: one concept question and one practical exercise applying the material. Questions must be answerable from the provided material. Each question includes a private referenceAnswer and a rubric whose unique criterion IDs have maxScore totaling exactly 100. Use only supplied knowledgePointIds and sourceIds. Source IDs must substantively support the explanation or question, not merely be related. Adapt examples to the learning goal and explanation depth to the baseline level. Do not include reference answers in the public question prompt.',
-      data: {
-        title: chapter.title,
-        goal: course.goal,
-        level: course.level,
-        objectives: chapter.objectives,
-        knowledgePoints: chapter.knowledgePoints,
-        evidence: sources.map(source => ({
-          id: source.id,
-          title: source.heading,
-          text: source.text
-        }))
-      },
-      validate: value =>
-        validateLesson(
-          value,
-          chapter.knowledgePoints as KnowledgePoint[],
-          sources
+    const generateLesson = async (points: KnowledgePoint[]) => {
+      const evidence = new Map(
+        points
+          .flatMap(point => evidenceByPoint.get(point.id) ?? [])
+          .map(chunk => [chunk.id, chunk])
+      )
+      const sourceIds = new Map(
+        [...evidence.keys()].map((id, index) => [id, `s${index + 1}`])
+      )
+      const pointIds = new Map(
+        points.map((point, index) => [`k${index + 1}`, point.id])
+      )
+      const inputPoints = points.map((point, index) => ({
+        id: `k${index + 1}`,
+        title: point.title,
+        sourceIds: (evidenceByPoint.get(point.id) ?? []).map(
+          chunk => sourceIds.get(chunk.id)!
         )
-    })
+      }))
+      const inputSources = [...evidence.values()].map(source => ({
+        id: sourceIds.get(source.id)!,
+        title: source.heading,
+        text: source.text
+      }))
+      const originalSourceIds = new Map(
+        [...sourceIds].map(([id, alias]) => [alias, id])
+      )
+      const result = await generateTutorObject({
+        schema: lessonSchema,
+        ensureActive: () => requireExistingCourse(userId, courseId),
+        task: 'lesson',
+        locale: course.locale,
+        prompt:
+          'Teach the requested knowledge points in this chapter using the supplied evidence. For each point, return one explanation in concepts, one step-by-step worked example in examples, and exactly two questions: one with kind "concept" and one with kind "practice". Label invented scenarios as teaching examples. Copy the supplied knowledgePointId and evidence sourceIds verbatim. Cite only sources that support the content. Adapt examples to the goal and baseline level. Put the answer in referenceAnswer, separate from the public prompt. For each question use unique rubric criterion IDs and allocate exactly 100 total points (for example, two criteria worth 60 and 40 points).',
+        data: {
+          title: chapter.title,
+          goal: course.goal,
+          level: course.level,
+          objectives: chapter.objectives,
+          knowledgePoints: inputPoints,
+          evidence: inputSources
+        },
+        validate: value => validateLesson(value, inputPoints, inputSources)
+      })
+      const restoreIds = <
+        T extends { knowledgePointId: string; sourceIds: string[] }
+      >(
+        item: T
+      ): T => ({
+        ...item,
+        knowledgePointId: pointIds.get(item.knowledgePointId)!,
+        sourceIds: item.sourceIds.map(id => originalSourceIds.get(id)!)
+      })
+      return {
+        concepts: result.concepts.map(restoreIds),
+        examples: result.examples.map(restoreIds),
+        questions: result.questions.map(restoreIds)
+      }
+    }
+    let lesson
+    try {
+      lesson = await generateLesson(chapter.knowledgePoints)
+    } catch (error) {
+      if (
+        !(error instanceof TutorError) ||
+        error.code !== 'GENERATION_FAILED' ||
+        chapter.knowledgePoints.length < 2
+      )
+        throw error
+      // Smaller requests relax the coverage burden without publishing a
+      // partially generated chapter if a later knowledge point fails.
+      lesson = { concepts: [], examples: [], questions: [] } as Awaited<
+        ReturnType<typeof generateLesson>
+      >
+      for (const point of chapter.knowledgePoints) {
+        const part = await generateLesson([point])
+        lesson.concepts.push(...part.concepts)
+        lesson.examples.push(...part.examples)
+        lesson.questions.push(...part.questions)
+      }
+    }
     await requireExistingCourse(userId, courseId)
     const sourceIds = new Set(
       [...lesson.concepts, ...lesson.examples, ...lesson.questions].flatMap(

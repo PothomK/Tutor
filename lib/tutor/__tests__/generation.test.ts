@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { APICallError } from 'ai'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
@@ -148,6 +149,25 @@ describe('portable Tutor structured generation', () => {
       status: 502
     })
     expect(mocks.generateText).toHaveBeenCalledTimes(2)
+  })
+
+  it('reports provider rate limits without treating the response as invalid lesson content', async () => {
+    mocks.generateText.mockRejectedValue(
+      new APICallError({
+        message: 'Provider details must stay private',
+        url: 'https://example.test',
+        requestBodyValues: {},
+        statusCode: 429
+      })
+    )
+    await expect(generateTutorObject(options)).rejects.toMatchObject({
+      code: 'TEACHING_MODEL_RATE_LIMITED',
+      status: 429
+    })
+    expect(mocks.generateText).toHaveBeenCalledOnce()
+    expect(JSON.stringify(vi.mocked(console.warn).mock.calls)).not.toContain(
+      'Provider details'
+    )
   })
 
   it('uses one 90-second deadline across both grading attempts', async () => {

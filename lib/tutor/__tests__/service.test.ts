@@ -461,15 +461,15 @@ describe('Tutor chapter generation', () => {
       const section = {
         title: 'Atomicity',
         explanation: 'All or nothing.',
-        knowledgePointId: 'point-a',
+        knowledgePointId: options.data.knowledgePoints[0].id,
         sourceIds: ['foreign-source']
       }
       const q = {
-        knowledgePointId: 'point-a',
+        knowledgePointId: options.data.knowledgePoints[0].id,
         prompt: 'Explain atomicity.',
         referenceAnswer: 'All or nothing.',
         rubric: question.rubric,
-        sourceIds: ['source-a']
+        sourceIds: [options.data.evidence[0].id]
       }
       const value = options.schema.parse({
         concepts: [section],
@@ -500,6 +500,80 @@ describe('Tutor chapter generation', () => {
         ([, , , patch]) => patch.status === 'ready'
       )
     ).toBe(false)
+  })
+
+  it('retries a rejected chapter by knowledge point and restores persisted references', async () => {
+    const current = await mocks.getStoredChapter()
+    const second = { ...source, id: 'source-b' }
+    mocks.getStoredChapter.mockResolvedValue({
+      ...current,
+      status: 'pending',
+      knowledgePoints: [
+        ...current.knowledgePoints,
+        { id: 'point-b', title: 'Isolation', sourceIds: [second.id] }
+      ]
+    })
+    mocks.retrieveEvidenceWithTrace
+      .mockResolvedValueOnce({
+        chunks: [source],
+        trace: {}
+      })
+      .mockResolvedValueOnce({
+        chunks: [second],
+        trace: {}
+      })
+    mocks.generateTutorObject.mockImplementation(async options => {
+      if (options.data.knowledgePoints.length > 1)
+        throw new TutorError('Invalid content', 'GENERATION_FAILED')
+      const [point] = options.data.knowledgePoints
+      const [evidence] = options.data.evidence
+      expect(point.id).toBe('k1')
+      expect(point.sourceIds).toEqual(['s1'])
+      expect(evidence.id).toBe('s1')
+      const section = {
+        title: point.title,
+        explanation: 'An explanation.',
+        knowledgePointId: point.id,
+        sourceIds: [evidence.id]
+      }
+      const draft = {
+        ...question,
+        knowledgePointId: point.id,
+        sourceIds: [evidence.id]
+      }
+      const value = options.schema.parse({
+        concepts: [section],
+        examples: [section],
+        questions: [
+          { ...draft, kind: 'concept' },
+          { ...draft, kind: 'practice' }
+        ]
+      })
+      options.validate(value)
+      return value
+    })
+    await processChapter({
+      userId: 'alice',
+      courseId: 'course-a',
+      chapterId: 'chapter-a'
+    })
+    expect(mocks.generateTutorObject).toHaveBeenCalledTimes(3)
+    const [, , , patch] = mocks.updateChapter.mock.lastCall!
+    expect(patch.status).toBe('ready')
+    expect(
+      patch.content.sources.map((item: RetrievedChunk) => item.id)
+    ).toEqual(['source-a', 'source-b'])
+    expect(
+      patch.questions.map((item: StoredQuestion) => [
+        item.knowledgePointId,
+        ...item.sourceIds
+      ])
+    ).toEqual([
+      ['point-a', 'source-a'],
+      ['point-a', 'source-a'],
+      ['point-b', 'source-b'],
+      ['point-b', 'source-b']
+    ])
   })
 })
 

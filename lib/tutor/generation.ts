@@ -1,9 +1,10 @@
-import { generateText, NoObjectGeneratedError, Output } from 'ai'
+import { APICallError, generateText, NoObjectGeneratedError, Output } from 'ai'
 import { z } from 'zod'
 
 import { getModel } from '@/lib/utils/registry'
 import { isTracingEnabled } from '@/lib/utils/telemetry'
 
+import { CitationValidationError } from './citations'
 import { getTutorModelId } from './config'
 import { TutorError } from './errors'
 
@@ -149,6 +150,14 @@ ${JSON.stringify(z.toJSONSchema(options.schema, { target: 'draft-07' }))}
         ? error
         : undefined
       const cause = objectError?.cause
+      const providerStatus = APICallError.isInstance(error)
+        ? error.statusCode
+        : undefined
+      const lessonIssue =
+        error instanceof CitationValidationError ||
+        (error instanceof TutorError && error.code === 'INVALID_LESSON_OUTPUT')
+          ? error.message
+          : undefined
       const checked =
         cause instanceof Error && 'value' in cause
           ? options.schema.safeParse(cause.value)
@@ -174,7 +183,9 @@ ${JSON.stringify(z.toJSONSchema(options.schema, { target: 'draft-07' }))}
           emptyOutput: !objectError.text?.trim(),
           causeKind: cause instanceof Error ? cause.name : undefined
         }),
-        ...(issues?.length && { issues })
+        ...(issues?.length && { issues }),
+        ...(providerStatus !== undefined && { providerStatus }),
+        ...(lessonIssue && { lessonIssue })
       })
       if (error instanceof TutorError && error.code === 'INSUFFICIENT_EVIDENCE')
         throw error
@@ -184,10 +195,34 @@ ${JSON.stringify(z.toJSONSchema(options.schema, { target: 'draft-07' }))}
           'GENERATION_TIMEOUT',
           504
         )
+      if (
+        providerStatus === 401 ||
+        providerStatus === 402 ||
+        providerStatus === 403
+      )
+        throw new TutorError(
+          'The teaching model rejected the API credentials or account access. Check the provider settings and balance.',
+          'TEACHING_MODEL_ACCESS',
+          502
+        )
+      if (providerStatus === 429)
+        throw new TutorError(
+          'The teaching model is rate-limited. Wait a moment and retry.',
+          'TEACHING_MODEL_RATE_LIMITED',
+          429
+        )
+      if (providerStatus !== undefined && attempt === 1)
+        throw new TutorError(
+          'The teaching model API could not complete the request. Please retry.',
+          'TEACHING_MODEL_API_FAILED',
+          502
+        )
       correction =
         'The previous result failed validation. Recheck coverage, IDs, required sections, and rubric totals. Use only IDs supplied in the input.'
       if (issues?.length)
         correction += ` Correct these schema violations: ${JSON.stringify(issues)}.`
+      if (lessonIssue)
+        correction += ` Correct this lesson validation error: ${lessonIssue}`
       continue
     }
     await options.ensureActive?.()

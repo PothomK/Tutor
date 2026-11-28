@@ -26,7 +26,7 @@ export function validateRoute(
 export function validateLesson(
   value: z.infer<typeof lessonSchema>,
   points: KnowledgePoint[],
-  evidence: RetrievedChunk[]
+  evidence: Pick<RetrievedChunk, 'id'>[]
 ) {
   const pointIds = new Set(points.map(point => point.id))
   for (const item of [
@@ -35,7 +35,7 @@ export function validateLesson(
     ...value.questions
   ]) {
     if (!pointIds.has(item.knowledgePointId))
-      throw new Error('Unknown knowledge point')
+      throw new TutorError('Unknown knowledge point', 'INVALID_LESSON_OUTPUT')
     assertCitationIds(item.sourceIds, evidence)
   }
   for (const point of points) {
@@ -43,7 +43,10 @@ export function validateLesson(
       !value.concepts.some(item => item.knowledgePointId === point.id) ||
       !value.examples.some(item => item.knowledgePointId === point.id)
     )
-      throw new Error('Missing concept or worked example')
+      throw new TutorError(
+        'Missing concept or worked example',
+        'INVALID_LESSON_OUTPUT'
+      )
     for (const kind of ['concept', 'practice'] as const) {
       if (
         value.questions.filter(
@@ -51,8 +54,9 @@ export function validateLesson(
             question.knowledgePointId === point.id && question.kind === kind
         ).length !== 1
       )
-        throw new Error(
-          'Each point needs one conceptual and one practical question'
+        throw new TutorError(
+          'Each point needs one conceptual and one practical question',
+          'INVALID_LESSON_OUTPUT'
         )
     }
   }
@@ -62,7 +66,10 @@ export function validateLesson(
       new Set(question.rubric.map(item => item.id)).size !==
         question.rubric.length
     )
-      throw new Error('Invalid scoring rubric')
+      throw new TutorError(
+        'Invalid scoring rubric: use unique criterion IDs and make the scores sum to 100 for each question.',
+        'INVALID_LESSON_OUTPUT'
+      )
   }
 }
 

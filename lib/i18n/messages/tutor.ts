@@ -225,6 +225,12 @@ export const tutorMessages: Record<string, string> = {
     '学习任务未能完成，请重试。',
   'The teaching model could not produce a valid result. Please retry.':
     '教学模型未能生成有效内容，请重试。',
+  'The teaching model rejected the API credentials or account access. Check the provider settings and balance.':
+    '教学模型拒绝了 API 密钥或账户访问，请检查服务商配置和余额。',
+  'The teaching model is rate-limited. Wait a moment and retry.':
+    '教学模型当前请求过多，请稍后重试。',
+  'The teaching model API could not complete the request. Please retry.':
+    '教学模型接口未能完成请求，请重试。',
   'The PDF could not be read.': '无法读取此 PDF。',
   'The file is not a valid PDF.': '此文件不是有效的 PDF。',
   'PDFs may contain at most 200 pages.': '每份 PDF 最多包含 200 页。',
