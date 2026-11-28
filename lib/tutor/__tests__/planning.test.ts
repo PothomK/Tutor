@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { z } from 'zod'
 
 import { countTokens } from '../chunking'
+import { TutorError } from '../errors'
 import {
   COMPACTION_BATCH_TOKEN_BUDGET,
   compactPlanningNotes,
@@ -135,6 +136,9 @@ describe('bounded planning compaction', () => {
     expect(saveCheckpoint.mock.calls[0][0].extraction).toEqual(
       checkpoint.extraction
     )
+    expect(mocks.generateTutorObject.mock.calls[0][0].data.units[0].id).toBe(
+      'u1'
+    )
     expect(
       mocks.generateTutorObject.mock.calls[0][0].data.units[0]
     ).not.toHaveProperty('sourceIds')
@@ -165,6 +169,54 @@ describe('bounded planning compaction', () => {
     expect(planningPayloadTokens(result)).toBeLessThanOrEqual(
       PLANNING_TOKEN_BUDGET
     )
+    expect(new Set(result.flatMap(note => note.sourceIds))).toEqual(
+      new Set(input.flatMap(note => note.sourceIds))
+    )
+  })
+
+  it('splits a rejected batch once and reuses the complete checkpoint', async () => {
+    const input = notes(81)
+    const checkpoint = {}
+    const saveCheckpoint = vi.fn()
+    mocks.generateTutorObject.mockImplementation(
+      (options: GenerationOptions) => {
+        if (options.data.units.length > 50)
+          throw new TutorError('Invalid output', 'GENERATION_FAILED', 502)
+        return mergeGroups(options)
+      }
+    )
+    const options = { notes: input, locale: 'en', checkpoint, saveCheckpoint }
+    const compacted = await compactPlanningNotes(options)
+    expect(compacted).toHaveLength(12)
+    expect(new Set(compacted.flatMap(note => note.sourceIds))).toEqual(
+      new Set(input.flatMap(note => note.sourceIds))
+    )
+    expect(await compactPlanningNotes(options)).toEqual(compacted)
+    expect(mocks.generateTutorObject).toHaveBeenCalledTimes(3)
+    expect(saveCheckpoint).toHaveBeenCalledOnce()
+  })
+
+  it('accepts a dense batch with more than six topics and keeps all sources', async () => {
+    const input = notes(81)
+    mocks.generateTutorObject.mockImplementation(
+      (options: GenerationOptions) => {
+        const topics = Array.from({ length: 8 }, (_, index) => ({
+          title: `Topic ${index}`,
+          summary: 'A concise planning summary.',
+          unitIds: options.data.units
+            .filter((_, position) => position % 8 === index)
+            .map(unit => unit.id)
+        }))
+        return modelResult(options, topics)
+      }
+    )
+    const result = await compactPlanningNotes({
+      notes: input,
+      locale: 'en',
+      checkpoint: {},
+      saveCheckpoint: vi.fn()
+    })
+    expect(result).toHaveLength(8)
     expect(new Set(result.flatMap(note => note.sourceIds))).toEqual(
       new Set(input.flatMap(note => note.sourceIds))
     )
@@ -258,7 +310,7 @@ describe('bounded planning compaction', () => {
   it('stops after three unsuccessful layers with an actionable size error', async () => {
     const input = notes(36, '知识，'.repeat(200)).map(note => ({
       ...note,
-      title: '标题，'.repeat(60)
+      title: `${'标题，'.repeat(59)}0`
     }))
     mocks.generateTutorObject.mockImplementation(
       (options: GenerationOptions) => {
@@ -269,10 +321,14 @@ describe('bounded planning compaction', () => {
         options.data.units.forEach((unit, index) =>
           groups[index % groups.length].push(unit.id)
         )
+        const level =
+          Math.max(
+            ...options.data.units.map(unit => Number(unit.title.at(-1)))
+          ) + 1
         return modelResult(
           options,
           groups.map(unitIds => ({
-            title: '标题，'.repeat(60),
+            title: `${'标题，'.repeat(59)}${level}`,
             summary: '知识，'.repeat(200),
             unitIds
           }))
@@ -290,15 +346,9 @@ describe('bounded planning compaction', () => {
     ).rejects.toMatchObject({ code: 'PLANNING_LIMIT', status: 422 })
     // Every generated unit has one more compaction ancestor than its inputs.
     // A fourth layer must not be requested even when the model barely shrinks.
-    const depth = new Map(input.map(note => [note.id, 0]))
-    for (const compacted of Object.values(checkpoint)) {
-      const call = mocks.generateTutorObject.mock.calls[
-        Object.values(checkpoint).indexOf(compacted)
-      ][0] as GenerationOptions
-      const level =
-        Math.max(...call.data.units.map(unit => depth.get(unit.id)!)) + 1
-      compacted.forEach(note => depth.set(note.id, level))
-    }
-    expect(Math.max(...depth.values())).toBe(3)
+    const depths = Object.values(checkpoint)
+      .flat()
+      .map(note => Number(note.title.at(-1)))
+    expect(Math.max(...depths)).toBe(3)
   })
 })

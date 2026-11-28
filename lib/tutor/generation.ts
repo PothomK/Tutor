@@ -1,4 +1,4 @@
-import { generateText, Output } from 'ai'
+import { generateText, NoObjectGeneratedError, Output } from 'ai'
 import { z } from 'zod'
 
 import { getModel } from '@/lib/utils/registry'
@@ -145,11 +145,36 @@ ${JSON.stringify(z.toJSONSchema(options.schema, { target: 'draft-07' }))}
     } catch (error) {
       // Cancellation is deliberately outside the retrying try block.
       await options.ensureActive?.()
+      const objectError = NoObjectGeneratedError.isInstance(error)
+        ? error
+        : undefined
+      const cause = objectError?.cause
+      const checked =
+        cause instanceof Error && 'value' in cause
+          ? options.schema.safeParse(cause.value)
+          : undefined
+      const issues = (
+        error instanceof z.ZodError ? error : checked?.error
+      )?.issues
+        .slice(0, 6)
+        .map(issue => ({
+          field: issue.path.join('.') || '(root)',
+          rule: issue.code,
+          ...('maximum' in issue && { maximum: issue.maximum }),
+          ...('minimum' in issue && { minimum: issue.minimum }),
+          ...('expected' in issue && { expected: issue.expected })
+        }))
       // Do not log the provider error or raw prompt; they may contain user files.
       console.warn('[Tutor] Generation attempt failed', {
         task: options.task,
         attempt: attempt + 1,
-        kind: error instanceof Error ? error.name : 'Error'
+        kind: error instanceof Error ? error.name : 'Error',
+        ...(objectError && {
+          finishReason: objectError.finishReason,
+          emptyOutput: !objectError.text?.trim(),
+          causeKind: cause instanceof Error ? cause.name : undefined
+        }),
+        ...(issues?.length && { issues })
       })
       if (error instanceof TutorError && error.code === 'INSUFFICIENT_EVIDENCE')
         throw error
@@ -161,6 +186,8 @@ ${JSON.stringify(z.toJSONSchema(options.schema, { target: 'draft-07' }))}
         )
       correction =
         'The previous result failed validation. Recheck coverage, IDs, required sections, and rubric totals. Use only IDs supplied in the input.'
+      if (issues?.length)
+        correction += ` Correct these schema violations: ${JSON.stringify(issues)}.`
       continue
     }
     await options.ensureActive?.()

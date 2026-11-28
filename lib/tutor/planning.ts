@@ -17,6 +17,7 @@ export const PLANNING_TOKEN_BUDGET = 16_000
 export const PLANNING_TOPIC_LIMIT = 80
 export const COMPACTION_BATCH_TOKEN_BUDGET = 6500
 export const MAX_COMPACTION_LAYERS = 3
+const MAX_TOPICS_PER_BATCH = 12
 
 const compactTopicsSchema = z.object({
   topics: z
@@ -28,7 +29,7 @@ const compactTopicsSchema = z.object({
       })
     )
     .min(1)
-    .max(6)
+    .max(MAX_TOPICS_PER_BATCH)
 })
 
 const planningNoteSchema = z.object({
@@ -114,7 +115,8 @@ function validCheckpoint(
   input: PlanningNote[],
   key: string
 ): value is PlanningNote[] {
-  if (!value || !value.length || value.length > 6) return false
+  if (!value || !value.length || value.length > MAX_TOPICS_PER_BATCH * 2)
+    return false
   if (
     value.some(
       (note, index) =>
@@ -174,37 +176,63 @@ export async function compactPlanningNotes({
         .digest('hex')
       const key = `compact-${digest.slice(0, 32)}`
       if (!validCheckpoint(checkpoint[key], batch, key)) {
-        const inputIds = new Set(batch.map(note => note.id))
-        const output = await generateTutorObject({
-          schema: compactTopicsSchema,
-          ensureActive,
-          task: 'compact-plan',
-          locale,
-          prompt:
-            'Merge related planning notes into at most SIX concise teachable topics. Keep important qualifications, prerequisites, and distinct concepts in the summaries. Every input unit id must occur in unitIds at least once. Use only supplied ids. Each summary is at most 600 characters. Do not invent facts or remove a topic merely because it is less common. These summaries are a planning index; teaching and citations will still use the original sources.',
-          data: { units: promptUnits(batch) },
-          validate: value => {
-            const covered = new Set(
-              value.topics.flatMap(topic => topic.unitIds)
-            )
-            if (
-              covered.size !== inputIds.size ||
-              [...covered].some(id => !inputIds.has(id))
-            ) {
-              throw new Error(
-                'The compacted planning index has missing or unknown input IDs.'
+        // Use short batch-local IDs in the model exchange. Persistent note
+        // IDs and evidence mappings remain under server control.
+        const units = promptUnits(batch).map((note, index) => ({
+          ...note,
+          id: `u${index + 1}`
+        }))
+        const byUnitId = new Map(
+          units.map((unit, index) => [unit.id, batch[index]])
+        )
+        const summarize = (group: typeof units) => {
+          const allowed = new Set(group.map(unit => unit.id))
+          return generateTutorObject({
+            schema: compactTopicsSchema,
+            ensureActive,
+            task: 'compact-plan',
+            locale,
+            prompt: `Merge related planning notes into about three to six teachable topics when possible. Use at most ${MAX_TOPICS_PER_BATCH} topics when needed for full coverage. Use two or three short sentences per summary, preserving important qualifications, prerequisites, and distinct concepts. Copy every supplied unit ID into unitIds at least once. Use only supplied IDs. Example JSON shape: {"topics":[{"title":"Topic","summary":"Concise summary.","unitIds":[${JSON.stringify(group[0].id)}]}]}. Use IDs and prose from the actual input. Do not invent facts or omit uncommon topics.`,
+            data: { units: group },
+            validate: value => {
+              const covered = new Set(
+                value.topics.flatMap(topic => topic.unitIds)
               )
+              if (
+                covered.size !== allowed.size ||
+                [...covered].some(id => !allowed.has(id))
+              ) {
+                throw new Error(
+                  'The compacted planning index has missing or unknown input IDs.'
+                )
+              }
             }
-          }
-        })
+          })
+        }
+        let topics
+        try {
+          topics = (await summarize(units)).topics
+        } catch (error) {
+          if (
+            !(error instanceof TutorError) ||
+            error.code !== 'GENERATION_FAILED' ||
+            units.length < 2
+          )
+            throw error
+          // Checkpoint the smaller requests only after both halves pass.
+          const middle = Math.ceil(units.length / 2)
+          topics = [
+            ...(await summarize(units.slice(0, middle))).topics,
+            ...(await summarize(units.slice(middle))).topics
+          ]
+        }
         await ensureActive?.()
-        const byId = new Map(batch.map(note => [note.id, note]))
-        const compacted: PlanningNote[] = output.topics.map((topic, index) => ({
+        const compacted: PlanningNote[] = topics.map((topic, index) => ({
           id: `${key}-${index}`,
           title: topic.title,
           summary: topic.summary,
           sourceIds: [
-            ...new Set(topic.unitIds.flatMap(id => byId.get(id)!.sourceIds))
+            ...new Set(topic.unitIds.flatMap(id => byUnitId.get(id)!.sourceIds))
           ]
         }))
         if (!sameSources(batch, compacted))

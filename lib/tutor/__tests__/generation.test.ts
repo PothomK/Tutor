@@ -9,7 +9,8 @@ const mocks = vi.hoisted(() => ({
   generateText: vi.fn(),
   outputObject: vi.fn((options: unknown) => ({ type: 'object', options }))
 }))
-vi.mock('ai', () => ({
+vi.mock('ai', async importOriginal => ({
+  ...(await importOriginal<typeof import('ai')>()),
   generateText: mocks.generateText,
   Output: { object: mocks.outputObject }
 }))
@@ -122,6 +123,7 @@ describe('portable Tutor structured generation', () => {
       'The previous result failed validation'
     )
     expect(second.instructions).toContain('<output_schema>')
+    expect(second.instructions).toContain('"field":"items"')
   })
 
   it('applies domain validation after schema parsing and repairs foreign source IDs', async () => {
