@@ -10,9 +10,10 @@ import {
 } from 'node:fs'
 import { join } from 'node:path'
 
-import { generateChapterLesson } from './runtime/chapter-lesson'
 import { getTutorModelId } from '../../lib/tutor/config'
 import type { RetrievedChunk } from '../../lib/tutor/types'
+
+import { generateChapterLesson } from './runtime/chapter-lesson'
 
 type Sample = { id: string; split: string; chapter: string; point: string }
 type Run = {
@@ -170,7 +171,8 @@ async function batch() {
   // The archived lessons fingerprinted the original workspace source bytes.
   // Only the exact relocated runtime inherits their cache namespace.
   const lessonCode =
-    runtimeCode === '3e65396b37a911eb79d47e3b91f0a9c8672c04ebf73d1319a6bda57fdfbd984c'
+    runtimeCode ===
+    '011c3a2bff20c7c5308870dfe31e60927a5d0623c39a8944093a0be7b1c11e76'
       ? '73ff27f7fcc1af0ea7fa0e038c1dc1c23ba3e37476325e4e57409dc90dbe1813'
       : runtimeCode
   const concurrency = Number(process.env.EVAL_CONCURRENCY || 8)
@@ -248,10 +250,12 @@ async function batch() {
           evidenceIds: sources.map(c => c.id),
           ...lesson,
           ...(result.status === 'ready' && {
-            answerEvidence: result.answerEvidence.map(({ partId, sourceId }) => ({
-              partId,
-              sourceId
-            }))
+            answerEvidence: result.answerEvidence.map(
+              ({ partId, sourceId }) => ({
+                partId,
+                sourceId
+              })
+            )
           })
         }
         writeFileSync(file + '.tmp', JSON.stringify(record), 'utf8')

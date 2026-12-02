@@ -44,3 +44,7 @@ public/pdf.worker.min.mjs
 .local/
 .tutor-files/
 .tmp/
+
+# Frozen RAG benchmark inputs and generated results with recorded checksums
+/evals/tutor-rag/data/
+/evals/tutor-rag/output/

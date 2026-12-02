@@ -10,7 +10,6 @@ import {
 } from 'node:fs'
 import { resolve } from 'node:path'
 
-import { chapterRetrievalOptions } from './runtime/chapter-lesson'
 import {
   getEmbeddingConfig,
   getEmbeddingIndexKey
@@ -26,6 +25,8 @@ import {
   RETRIEVAL_VERSION,
   retrieveEvidenceWithTrace
 } from '../../lib/tutor/retrieval'
+
+import { chapterRetrievalOptions } from './runtime/chapter-lesson'
 
 const root = resolve('evals/tutor-rag')
 const out = resolve(process.env.EVAL_OUTPUT || resolve(root, 'output'))

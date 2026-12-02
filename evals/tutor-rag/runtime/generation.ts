@@ -1,12 +1,11 @@
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
 import { APICallError, generateText, NoObjectGeneratedError, Output } from 'ai'
 import { z } from 'zod'
-
-import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
-import { isTracingEnabled } from '@/lib/utils/telemetry'
 
 import { CitationValidationError } from '@/lib/tutor/citations'
 import { getTutorModelId } from '@/lib/tutor/config'
 import { TutorError } from '@/lib/tutor/errors'
+import { isTracingEnabled } from '@/lib/utils/telemetry'
 
 // The benchmark uses the OpenAI-compatible Tutor provider for DeepSeek.
 const lessonProvider = createOpenAICompatible({

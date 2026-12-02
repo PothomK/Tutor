@@ -1,10 +1,5 @@
 import { assertCitationIds } from '@/lib/tutor/citations'
 import { TutorError } from '@/lib/tutor/errors'
-import {
-  generateTutorObject,
-  pointLessonSchema,
-  readyPointLessonSchema
-} from './generation'
 import { packEvidence } from '@/lib/tutor/retrieval'
 import type {
   KnowledgePoint,
@@ -13,6 +8,12 @@ import type {
   TutorCourseSummary
 } from '@/lib/tutor/types'
 import { validateLesson } from '@/lib/tutor/validation'
+
+import {
+  generateTutorObject,
+  pointLessonSchema,
+  readyPointLessonSchema
+} from './generation'
 
 type ChapterEvidenceIssue = { knowledgePointId: string } & (
   | { kind: 'missing'; detail: string | null }
