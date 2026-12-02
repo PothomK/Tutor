@@ -12,6 +12,8 @@ docker compose up -d --build
 Open [Tutor](http://localhost:3000/tutor). Compose starts the application,
 the Tutor worker, PostgreSQL with pgvector, Redis, SearXNG, and a local BGE-M3
 embedding service. Database migrations run before the application starts.
+Reranking is off by default. To start the optional model and enable requests,
+follow the [Tutor reranking instructions](./TUTOR.md#reranking).
 Tutor uploads are stored in the `tutor_data` volume; no object storage account
 is required for Tutor. Uploads in the separate general chat feature still use
 [object storage](./CONFIGURATION.md).

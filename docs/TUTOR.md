@@ -73,9 +73,9 @@ Follow the [README quick start](../README.md#quick-start): copy
 docker compose up -d --build
 ```
 
-The default stack starts the Web app, Tutor worker, local BGE-M3 embedding and
-reranking services, PostgreSQL with pgvector, Redis and SearXNG. No profiles or separate
-model-download commands are needed. Document storage and queue addresses are
+The default stack starts the Web app, Tutor worker, local BGE-M3 embedding
+service, PostgreSQL with pgvector, Redis and SearXNG. Reranking is off by
+default. Document storage and queue addresses are
 configured by Compose. Web and Worker share the database, Redis and the durable
 `tutor_data` document volume. The Web entrypoint applies migrations before the
 worker starts. The embedding endpoint is accessible only within the Compose
@@ -404,12 +404,20 @@ to text outside a chunk. Context packing is token-bounded.
 PostgreSQL's built-in rank function is not BM25. HNSW, GraphRAG, embedding fine
 tuning and automatic multi-query agents are not required for this first version.
 
-Docker Compose enables `BAAI/bge-reranker-v2-m3` after rank fusion for both
-Web and Worker. The llama.cpp image bundles the Q8_0 GGUF weights, which are
-downloaded and checked against their SHA-256 on the first image build. The
-`compose.gpu.yaml` override enables NVIDIA acceleration for both model services.
-The `/rerank` endpoint stays on the Compose network. To disable rerank requests,
-set `TUTOR_RERANK_ENABLED=false` in the shell or Compose project's `.env` file.
+### Reranking
+
+Web and Worker use the fused ranking by default. To rerank with
+`BAAI/bge-reranker-v2-m3`, add both settings to the Compose project's `.env`:
+
+```dotenv
+COMPOSE_PROFILES=rerank
+TUTOR_RERANK_ENABLED=true
+```
+
+Run `docker compose up -d --build` to apply the settings. The profile starts
+the internal llama.cpp service. The flag enables rerank requests after rank
+fusion. The first build downloads and verifies the Q8_0 GGUF weights.
+GPU deployments can use the same settings with `compose.gpu.yaml`.
 
 For Tutor running directly on the host, reranking is opt-in. Configure a
 reachable service that accepts the `/rerank` request and response format used

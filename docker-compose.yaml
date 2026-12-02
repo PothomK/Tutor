@@ -17,7 +17,7 @@ x-tutor-environment: &tutor-environment
   # Small batches and a longer timeout also work on machines without a GPU.
   TUTOR_EMBEDDING_BATCH_SIZE: ${TUTOR_EMBEDDING_BATCH_SIZE:-4}
   TUTOR_EMBEDDING_TIMEOUT_MS: ${TUTOR_EMBEDDING_TIMEOUT_MS:-180000}
-  TUTOR_RERANK_ENABLED: ${TUTOR_RERANK_ENABLED:-true}
+  TUTOR_RERANK_ENABLED: ${TUTOR_RERANK_ENABLED:-false}
   TUTOR_RERANK_AUTH: none
   TUTOR_RERANK_BASE_URL: http://tutor-reranker:8080/v1
   TUTOR_RERANK_MODEL: BAAI/bge-reranker-v2-m3
@@ -76,7 +76,8 @@ services:
       tutor-embedding:
         condition: service_healthy
       tutor-reranker:
-        condition: service_started
+        condition: service_healthy
+        required: false
       searxng:
         condition: service_started
 
@@ -125,7 +126,8 @@ services:
       tutor-embedding:
         condition: service_healthy
       tutor-reranker:
-        condition: service_started
+        condition: service_healthy
+        required: false
     restart: unless-stopped
 
   tutor-embedding:
@@ -147,6 +149,7 @@ services:
     restart: unless-stopped
 
   tutor-reranker:
+    profiles: [rerank]
     image: tutor-reranker:bge-v2-m3-q8
     build:
       context: ./docker/reranker

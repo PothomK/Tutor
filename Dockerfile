@@ -33,6 +33,7 @@ WORKDIR /app
 
 # Install method shown in the sidebar version footer
 ENV MORPHIC_INSTALL_METHOD=docker
+ENV TUTOR_RERANK_ENABLED=false
 
 # Install bun for dependency management (used for migrations)
 RUN if ! command -v bun >/dev/null 2>&1; then npm install -g bun; fi
