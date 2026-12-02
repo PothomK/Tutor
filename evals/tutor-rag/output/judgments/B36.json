@@ -1,0 +1,80 @@
+{
+  "id": "B36",
+  "fingerprint": "411510207d65a7fe5c8debb82930d2093a3aa7bef3446f013240d10aa5913a7e",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确解释了存档失败实验、被拒方案和停止原因以防重复试错。第二段引S1和S2，但S2的Voyager例子讲的是技能库保留验证成功程序，并未说把失败程序存为技能，属于曲解引文，故该段不支持。第三段引S2和S1，S2讲假设—实验—评估—反馈循环，但“失败运行与停止决定本身就是反馈信号”在S2中无直接依据，S1也未在该段引文中提供，故不支持。教学示例段明确标注假设，且教材知识有S1依据，支持。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确解释了存档失败与被拒方案以防重复试错，并正确引用S1。第二段引S2和S3，但S3引文讲的是失败轨迹排查、在线记录与离线分析，并未讲“假设—实验—评估—反馈”循环中失败与停止记录是结果不支持预期的那一半证据；S2虽提到该循环，但该段对失败与停止记录的论证超出引文，故不支持。教学示例段明确标注虚构，且原理有S1依据，支持。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确解释了只留成功方案会导致重复试错，并正确引用S1；但其中“Voyager的例子指出若把未能合成物品的程序也存为技能”与S1引文不符，S1并未包含Voyager内容，该句缺乏本段引文依据，不过核心必讲点本身仍准确。第二段引S4和S1，S4讲轨迹记录整理为可核查证据供离线评价，S1讲失败与阴性结果同等关注，但“失败与阴性结果得到同等关注，才能支撑归因而不把噪声当发现”在S4引文中无依据，S1引文也未在该段提供，故不支持。第三段引S5和S6，S5讲比较停止时机，S6讲预算与轮数限制到达后保存进度，但“停止原因本身是需要留存的决策信息”并非S5或S6引文直接支持，故不支持。教学示例段明确标注非原文，且机制有S5和S1依据，支持。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确解释了存档失败实验、被拒方案和停止原因以防重复试错，并正确引用S1。第二段引S1和S2，S1支持负面结果存档，S2提到假设—实验—评估—反馈循环，但“使自动改进的循环有更完整的依据”在S2引文中无直接依据，不过该段整体仍以S1为主要依据，勉强支持。第三段引S1和S5，S1明确将停止时机列为研究判断不足的问题，S5讲比较停止时机，支持“停止时机属于需评价的决策”。教学示例段明确标注虚构，且教材知识有S1和S2依据，支持。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3802,
+    "completion_tokens": 724,
+    "total_tokens": 4526,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3674
+  }
+}

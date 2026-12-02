@@ -1,0 +1,82 @@
+{
+  "id": "A45",
+  "fingerprint": "a72eed911c086262005d673f7e47b7962bc065768195e305b64134e47d2e7425",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：符号保留精确形式、过早舍入导致平方偏差；精确化简留符号、报告测量值再按精度求值。各段引文均能支撑相应事实，教学示例明确标注为虚构且教材知识有依据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确覆盖。第二段引入SymPy/NumPy分工，引文S2确有依据；教学示例明确标注虚构，且正确复述教材√2平方示例。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确。第三段“代码作为思考工具”引S3与S1，内容与引文相符；教学示例标注虚构，教材知识有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确。各段引文S1均能支撑符号保留精确形式、舍入误差及最后按精度求值；教学示例明确标注虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2961,
+    "completion_tokens": 289,
+    "total_tokens": 3250,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2833
+  }
+}

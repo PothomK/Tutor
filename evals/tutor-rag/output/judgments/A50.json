@@ -1,0 +1,53 @@
+{
+  "id": "A50",
+  "fingerprint": "ef4429c4db9a4bad995a03b34182035c9ee3338b7fee5abd4471c0af30992a07",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认摘录中没有该用户研究及分位数数据，拒答理由与所引材料一致，恰当。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "指出仅见实验5-12表单描述而无计时统计，明确承认证据不足，恰当。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "准确说明摘录只描述表单生成与字段清理，未给中位用时和四分位数，恰当。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确说明无该用户研究及中位数/Q1/Q3数据，拒答理由与材料相符，恰当。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5445,
+    "completion_tokens": 184,
+    "total_tokens": 5629,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5317
+  }
+}

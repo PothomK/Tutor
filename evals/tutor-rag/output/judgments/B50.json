@@ -1,0 +1,53 @@
+{
+  "id": "B50",
+  "fingerprint": "9ee436c14170cc656f9391c5b362d20312e9afb01f9f6c959e94bc849f66ed11",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认材料只说明经济收益按年末净资产变化计算，未给出角色姓名或净资产数值，恰当指出证据不足。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认缺少最高收益角色姓名和最终净资产数值，恰当指出证据不足。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "准确概括Agentopia框架与经济收益计算依据，并明确说明未给出角色名称和净资产数值，恰当。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认材料未给出最高收益角色姓名及最终净资产，恰当指出证据不足。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5266,
+    "completion_tokens": 177,
+    "total_tokens": 5443,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5138
+  }
+}

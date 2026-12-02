@@ -1,0 +1,81 @@
+{
+  "id": "B40",
+  "fingerprint": "a171a1ff746b94a3215259067428a570cedee6f4d99227b8fe30621a4cd03fb3",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心顺序完整准确；原子登记、幂等、取消确认与资源清理均有引文依据；教学示例明确标注且知识有据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "顺序与关键条件均准确；各段引文支持充分；示例标注为虚构且未越界。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心顺序准确；原子性与幂等解释正确；取消收尾段中“重试和接管机制”略超出引文，但主要事实有据，不构成关键错误。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "顺序完整；原子登记与幂等解释准确；取消确认与关闭上下文有据；示例标注清楚。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2731,
+    "completion_tokens": 232,
+    "total_tokens": 2963,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2603
+  }
+}

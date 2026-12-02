@@ -1,0 +1,79 @@
+{
+  "id": "A03",
+  "fingerprint": "af27f3190129cef06e45ee53c67c2f1691e2cea84b7fb07cd2480f28541f2645",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确区分口头承诺与后续账单核实；各段引文均能支撑所述事实，教学示例标明虚构且知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确引用S3说明承诺需后续账单作为新观测；观测空间与信用卡例子均与引文相符，示例标明虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；观测与外部动作的区分虽为引申，但基于S4工具定义且未说反；示例标明虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；验收区分与口头承诺率/到账率均符合S1、S2；示例标明虚构且知识有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3290,
+    "completion_tokens": 232,
+    "total_tokens": 3522,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3290
+  }
+}

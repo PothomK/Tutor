@@ -1,0 +1,81 @@
+{
+  "id": "B31",
+  "fingerprint": "a9d413a2dddd217f9aec96f5ff5a61eb25ca1d51fd1c3efa9f9e413b6ea01c61",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均未准确命中：第一点未说明“同一套作用域规则生成标签并检查输出”；第二点把标签校验与结构校验的职责说反/混淆，未按原文说明解析器和语法检查验证文档结构。第2段引S2却加入标签格式、工具参数等无据内容；第4段引S3/S2讨论可解析性，偏离本题且无据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "拒答不恰当：所给S4已明确说明同一套作用域规则用于生成标签和检查输出，以及解析器和语法检查验证文档结构，证据充分，不应判为教材不足。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：作用域规则同时用于生成标签和检查输出；模型学习编辑范围，解析器和语法检查验证文档结构。各段引文与论述基本相符，示例标明虚构且教材知识有据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "未命中两个必讲点：没有说明同一套作用域规则生成标签并检查输出，也未说明解析器和语法检查验证文档结构；反而把标签/结构校验解释为输出格式与答案标签，偏离原文。第2段引S3讨论语言识别实验，与本题关键事实无关。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3148,
+    "completion_tokens": 365,
+    "total_tokens": 3513,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3020
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "A28",
+  "fingerprint": "82d94c1eb55e144106304c53759ef4312d04b16004efb7cc783e98d535ae5ce1",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：索引期补背景提高可检索性、运行期整理已取回历史控制长度；各段引文S1均支持，教学示例标注为虚构且机制有据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心点准确。第三段引用S2的实验数据（47/52/57、13到18）虽与S2原文一致，但S2并未说明这些数字对应“上下文感知检索”机制，属于用其他段落补证，故该段supported记false；其余段由S1支持。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确。索引侧段由S3支持（实验数据、排名提升均见S3）；历史压缩段由S4支持（两次调用之间、Harness、缓存重建成本、成批压缩、工具调用配对等均见S4）；示例标注虚构且机制有据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确，各段均由S1支持，示例明确标注为教学虚构且机制有据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3793,
+    "completion_tokens": 325,
+    "total_tokens": 4118,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3665
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "A07",
+  "fingerprint": "16ca5b04629f4a4bbc20fd46fc115e0169add42adf72092160f9ef98c9d33ab4",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "描述端讲清用途、输入、返回、前置条件并给参数示例；执行端明确Harness检查参数权限及校验反馈，两个必讲点均准确。各段引文与内容相符，示例标明虚构且机制有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "名称直观、参数示例、可执行约束及枚举/校验/权限控制均准确覆盖；执行端Harness检查参数权限也讲到。ACI段混引S1但核心事实有S4支撑，示例标明虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "执行端枚举、格式校验、权限控制讲到，该点通过；但描述端只讲用途、参数与反馈，未讲清楚命名和参数示例，第一必讲点记false。参数保真性段仅凭目录标题推断，引文无实质内容，supported为false。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "描述端名称直观、参数示例、返回与前置条件齐全；执行端枚举、参数校验、权限控制及防呆均准确。各段引文支撑充分，示例标明虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4067,
+    "completion_tokens": 327,
+    "total_tokens": 4394,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3939
+  }
+}

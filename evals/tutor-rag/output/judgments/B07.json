@@ -1,0 +1,81 @@
+{
+  "id": "B07",
+  "fingerprint": "10f252c865d2079191b7b7eb9a6067cf6f0f05b78527a609603f0416a4791991",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明点击只表示动作发出，需看下一张截图确认输入焦点；各段引文均能支撑所述事实，教学示例也明确标注为虚构。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖点击成功不等于目标正确、需下一张截图确认焦点；执行后确认结果段引S4虽讲订单状态，但语义与确认结果一致，未误导。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；动作执行前校验段引S5说明元素编号需检查可见可交互，与点击对象可能变化一致；示例明确标注虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；焦点段引S1和S7，S7提到按钮坐标取自上一张截图、页面刷新后需重新定位，可支撑观测更新；循环段引S7的共有次序，语义等价；示例标注虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4281,
+    "completion_tokens": 278,
+    "total_tokens": 4559,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 4153
+  }
+}

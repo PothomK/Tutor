@@ -1,0 +1,84 @@
+{
+  "id": "B33",
+  "fingerprint": "f111ff367f83320ac98826a62fd787083e55bde1d91d8aa71d2de1d3b7fa8eec",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均未准确覆盖：核心回答只讲定位、最小diff和对照验收，未说明用环境结果核验反思假设，也未讲跨轨迹界定适用条件与新任务检查迁移；教学示例同样缺这两点。各段引文核查基本无误，但不足以支撑必讲点。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖两个必讲点：反思提出假设、环境结果核验；跨轨迹界定适用条件、新任务检查迁移。各段引文与所述事实一致，教学示例中的教材知识有依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答讲失败归因、重跑、对照与旧边界，但未明确“环境结果核验反思假设”和“跨轨迹界定适用条件、新任务检查迁移”两个必讲点；示例也未覆盖。各段引文核查基本无误。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答讲离线复盘、逐维度定位、最小改动与边界检验，但未明确用环境结果核验反思假设，也未讲跨轨迹界定适用条件与新任务检查迁移；示例同样缺这两点。各段引文核查基本无误。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5103,
+    "completion_tokens": 343,
+    "total_tokens": 5446,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 4975
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "A04",
+  "fingerprint": "458b116292d8117f1521a31eecf029a3d06bb7ddda0f20b26f53c961b01b8493",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确解释轨迹定义及消息历史之外的记录内容；各段引文均能支撑所述事实，教学示例标明虚构且知识有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心定义与完整记录内容正确；append-only、三类记录协同等均有引文支撑，示例标明虚构。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "定义与消息历史之外的内容准确；各段引文支撑充分，示例标明教学虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "定义与完整记录内容正确；上下文、状态日志等段落有引文依据，示例标明虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3727,
+    "completion_tokens": 219,
+    "total_tokens": 3946,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3599
+  }
+}

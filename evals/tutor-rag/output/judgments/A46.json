@@ -1,0 +1,89 @@
+{
+  "id": "A46",
+  "fingerprint": "10c4a08ace5163cc0e47e710fdebc6b5f660622b726581dd27b79808fb9d1fa2",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一必讲点正确（参数化代码、可编辑构造逻辑）。第二必讲点未明确“先明确单位、坐标系和测量方法，再比对模型与规格”，仅说复核尺寸，记false。第二段引S1却混入S3的“先检查产物结构、再运行真实模型任务”等Agent验收内容，超出引文，supported记false。未承认教材未给孔径公差量化验收标准。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一必讲点正确。第二必讲点未讲“明确单位、坐标系和测量方法”，只讲一致性复核，记false；但该段明确承认教材未给出孔径公差量化验收标准，属教材不足的适当说明，故supported为true。其余段落引文与内容基本相符。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一必讲点正确。第二必讲点未提“明确单位、坐标系和测量方法”，且称“按通知要求核对孔径公差”，通知无依据，记false。第二段引S1却加入“按通知要求”等无据内容，supported记false。未明确承认教材不足。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一必讲点正确。第二必讲点未讲“明确单位、坐标系和测量方法”，只讲重新生成后复核与回归检查，记false。各段引文与内容基本相符，但未承认教材未给孔径公差量化验收标准。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4293,
+    "completion_tokens": 409,
+    "total_tokens": 4702,
+    "prompt_tokens_details": {
+      "cached_tokens": 4096
+    },
+    "prompt_cache_hit_tokens": 4096,
+    "prompt_cache_miss_tokens": 197
+  }
+}

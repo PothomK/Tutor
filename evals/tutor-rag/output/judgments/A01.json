@@ -1,0 +1,79 @@
+{
+  "id": "A01",
+  "fingerprint": "c7f07ba922dd08d49322a3a05b5379521ad1ef6137d07820a8b0453e6bf7835e",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false
+      ],
+      "supported": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答把五项职责误列为流程状态管理、上下文压缩、权限分类、熔断器、错误恢复，未答出上下文管理、工具接口、约束、验证、纠正，必讲点判错；其余段落引用基本有据，但核心点错误。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "五项职责完整准确；各段引用与原文相符，示例明确标注虚构且教材知识有依据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "五项职责完整准确；分工段与示例段引用基本有据，示例明确标注虚构。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "五项职责完整准确；示例段虽称教材有类似退款举例，但S4确有退款Agent职责对应内容，未构成关键事实错误。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4033,
+    "completion_tokens": 243,
+    "total_tokens": 4276,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3905
+  }
+}

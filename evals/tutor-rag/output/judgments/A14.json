@@ -1,0 +1,79 @@
+{
+  "id": "A14",
+  "fingerprint": "76ed9690b6e64160768fe706b30292d80f8feccc330a02500069ead74f9e961d",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答把书中数字说反：S1 原文是基线7,568输入中7,567命中、Cache% 10.1%，重排组256输入中256命中、Cache% 3.4%；A 写成基线7,568全命中、重排组256全命中，且把10.1%与3.4%错配，故首段不支持。第二段虽正确解释两指标口径，但引S2无相关依据，且未用S1原文核查，判不支持。第三、四段依据成立。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "首段数字有误：称重排组命中只有256、Cache%约3.4%，但S1原文重排组256个输入token中256个命中，Cache% 3.4%来自基线10.1%与重排3.4%的对照；且基线7,567/7,568约99.9%而非10.1%，表述混乱，判不支持。第二段口径正确且引S1可证。第三、四段依据成立。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "S1明确给出Hit%按有命中判定的请求计数、Cache%用缓存token数除以输入token数及两组数据，足以回答；C称缺少定义而拒答，属不当承认证据不足。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确概括Hit%请求级与Cache% token级口径，并正确引用S1的10.1%/3.4%对比；第二段依据S3说明前缀变化影响复用；第三段为明确标注的教学示例，口径有S1依据。全部通过。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2733,
+    "completion_tokens": 442,
+    "total_tokens": 3175,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2605
+  }
+}

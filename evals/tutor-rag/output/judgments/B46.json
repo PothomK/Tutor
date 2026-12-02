@@ -1,0 +1,53 @@
+{
+  "id": "B46",
+  "fingerprint": "9f04bcbcf099e8c397043dbed22c0e0d758e7638fe74375a321b0fefecc9cc62",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "正确指出节选未给出端点检测到扬声器发声的精确毫秒数，并准确区分了已有的分段耗时数据。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认证据不足，所列转写与首token时间均与S2一致，未虚构总时长。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "恰当指出缺失，并准确引用500毫秒静音阈值及分段耗时，未给出无依据结论。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "承认缺失，但混入了S15串行示例的1.4秒与500毫秒端点确认，与所问回放并非同一测量；不过整体仍明确表示所求精确毫秒数缺失，未误导。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5677,
+    "completion_tokens": 213,
+    "total_tokens": 5890,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5549
+  }
+}

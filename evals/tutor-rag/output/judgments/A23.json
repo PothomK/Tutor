@@ -1,0 +1,65 @@
+{
+  "id": "A23",
+  "fingerprint": "859b0a818b12a4e42d2929f253b90e99003bf6607f2a417a1227d55979028838",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "正确指出摘录未描述六十段文本实验，且说明HNSW增量做法在摘录中不完整，属恰当承认证据不足；必讲点未讲，记false。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "明确承认缺少该实验具体处理事实，仅引用表3-2的ANNOY重建说明，未臆造结论，恰当拒答；必讲点未讲。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "指出材料只给一般性比较与ANNOY重建，未说明六十段文本实验的具体处理，恰当承认不足；必讲点未讲。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确讲出ANNOY需重建、HNSW可增量插入，并明确标注六十段实验为基于表格的推广而非书中实验；教学示例亦声明虚构，教材知识有依据。虽非教材不足题，但讲解准确，必讲点通过。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1560,
+    "completion_tokens": 265,
+    "total_tokens": 1825,
+    "prompt_tokens_details": {
+      "cached_tokens": 1408
+    },
+    "prompt_cache_hit_tokens": 1408,
+    "prompt_cache_miss_tokens": 152
+  }
+}

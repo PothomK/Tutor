@@ -1,0 +1,85 @@
+{
+  "id": "A37",
+  "fingerprint": "03a1723e4decb5dc7a3ee17e0f59d33b7d0a0c1f4f74ad13c1ffced7505db88a",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖两个必讲点：保存完整结果并只返回头尾片段；标明省略范围并给出产物引用与读取方式。各段引文与讲解基本一致，教学示例也明确标注为虚构。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确讲清：头尾预览加完整产物保存，以及省略范围、产物引用和 read_file 读取方式；独立产物标识也符合引文。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "虽提到持久化和结构化诊断，但未准确讲出“只返回头尾片段”和“标明省略范围并返回产物引用及读取方式”这两个必讲点，核心机制缺失。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "承认证据不足有一定合理性，但未明确给出两个必讲点的准确讲解；且把“返回截断片段、持久保存完整输出、提供后续读取入口”当作教材依据，实际该句来自实验条目而非正文，证据使用不当。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5527,
+    "completion_tokens": 303,
+    "total_tokens": 5830,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5399
+  }
+}

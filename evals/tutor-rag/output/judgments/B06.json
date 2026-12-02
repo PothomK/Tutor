@@ -1,0 +1,85 @@
+{
+  "id": "B06",
+  "fingerprint": "5a6d7d6d4d96a89e23290f38391c25894eff8b0b7d72f4da9a1ca0fe09631ea9",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确覆盖：最终文本确认后检查一致性并决定保留/调整/重新生成；对外发送和业务写入等条件确认后执行。各段引文均来自S1且事实有据，教学示例明确标注虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖两个必讲点。插话段引用S2，关于抢占播放、判断继续/取消/重查有原文依据；示例标注非教材原文且机制有据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确。插话与增量输出段引用S3和S1，停止播放、清理缓冲及处理未完成生成有依据；示例明确标注教学虚构。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确覆盖。语义端点检测段引用S4，关于停顿含义不同、语义VAD继续收音有原文依据；示例标注虚构且机制有据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3330,
+    "completion_tokens": 296,
+    "total_tokens": 3626,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3202
+  }
+}

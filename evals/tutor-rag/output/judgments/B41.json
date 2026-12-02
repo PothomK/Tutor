@@ -1,0 +1,83 @@
+{
+  "id": "B41",
+  "fingerprint": "5bd91d8051632e63e4217e84ad16265a7f8464d5b81563b9e7b93d0aeeadaee0",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确解释；各段引文与所述事实相符，示例明确标注虚构且教材知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心区分准确；持久记忆段与示例段均有依据，示例标注为非教材原文。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点准确；第三段将“不共享上下文”与灵台角色私有知识关联，引文支持有限但未说反；示例标注虚构。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心区分准确；移交段虽与问题关联较弱，但引文S3支持所述内容；示例标注自编且教材知识有依据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2774,
+    "completion_tokens": 233,
+    "total_tokens": 3007,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2646
+  }
+}

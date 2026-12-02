@@ -1,0 +1,81 @@
+{
+  "id": "B25",
+  "fingerprint": "4d646d8027796df9668c0f36dbf361448f94e2a84813ec212401437301e477b9",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖必讲点：动态事实走检索与版本管理，反复学习的隐式判断等才考虑参数训练；各段引文与论述基本一致，示例也明确标注为虚构且依据S1。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点解释准确，并补充“判断能否写成规则”的维度；各段引用S1/S4/S2/S3均能支撑所述事实，示例标注虚构且判断标准有依据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心判据与必讲点一致；时效性段引用S5恰当，示例明确虚构且依据S1/S5，未发现关键事实错误。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点准确；外部编排边界与蒸馏取舍均有对应引文支撑，示例标注虚构且符合材料思路。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3680,
+    "completion_tokens": 265,
+    "total_tokens": 3945,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3552
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "A26",
+  "fingerprint": "1c63cf84c274cf139c4a46c7d0c2322c3f2219b9717f5548eb18bf080a488d65",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点均准确：依据就诊者、亲属关系、专科分配不同标识；沿用户→医生→医院→地址关系链检索。各段引文支持充分，教学示例标明虚构且机制有据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "实体消歧与关系链检索均准确解释，词义消歧对比正确；教学示例标明假设且符合教材机制。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点准确；第二段虽引S3，但实体消歧与词义消歧内容由S1支持，S3仅作旁证不构成错误；示例标明虚构。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点准确，实体消歧依据就诊者、亲属关系、专科；关系链检索正确；教学示例标明非原文且机制有据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3064,
+    "completion_tokens": 274,
+    "total_tokens": 3338,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2936
+  }
+}

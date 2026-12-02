@@ -1,0 +1,85 @@
+{
+  "id": "B15",
+  "fingerprint": "d42f94f257b74cd6622571791a208b951fbe90c4f33e0fd58be0786b5284d48a",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确写出事实、条件与接受范围，并给出上海/北京作废示例；各段引文与论述一致，教学示例标明虚构且方法有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确覆盖；自包含准则与一票否决的补充有原文依据，教学示例标明虚构且改写符合教材原则。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心改写与示例正确；边界案例段引S4但仅泛说配示例，未展开S4具体内容，支撑较弱但未误导；教学示例标明虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；RAG与LLM-as-a-Judge两段虽非改写核心，但引文事实成立且未误导；教学示例标明虚构，改写符合教材原则。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3540,
+    "completion_tokens": 268,
+    "total_tokens": 3808,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3412
+  }
+}

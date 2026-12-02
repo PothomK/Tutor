@@ -1,0 +1,85 @@
+{
+  "id": "B01",
+  "fingerprint": "7592d60c2a7ef28c6248b6e5324a4d4d39f255a62cd8d26545c6f676334d1665",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明定时任务轮询与运行时唤醒；定时器产生事件段有S2依据；监控段有S1依据；教学示例明确虚构且机制有据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答完整覆盖轮询与保存时区、条件、任务标识及取消修改入口；定时器与事件驱动段引用S3、S4基本有据；订阅对比段有S5依据；示例明确虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；运行时等待段有S1依据；事件循环段引用S4、S6，S6仅泛述异步与事件循环，但定时器作为事件进入事件循环在S4有依据，整体可接受；示例明确虚构。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖轮询与保存条件；订阅与定时轮询对照有S5、S1依据；事件循环与监控段有S4、S1依据；示例明确虚构且与教材流程一致。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4275,
+    "completion_tokens": 311,
+    "total_tokens": 4586,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 4147
+  }
+}

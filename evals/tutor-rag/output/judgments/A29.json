@@ -1,0 +1,89 @@
+{
+  "id": "A29",
+  "fingerprint": "d2e4ac5a610041d4c13e30bd90ca34e8f6b17c922e4ae2d8ea6a4f9892a8f12d",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点均准确：解释整数编码引入虚假顺序距离、独热仅表归属；布尔字段区分已确认否定与未提及缺失。各段均依据S1，教学示例标明虚构且知识有据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点均准确。多热编码与数值标准化段虽非必讲点，但均忠实于S1，未误导；教学示例标明虚构。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点均准确。教学示例为自造多热编码情境，标明非原文，机制与S1一致。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点均准确，且明确0仅表已确认否定、缺失另设状态。多热与数值标准化段忠实S1；教学示例标明虚构，全零含义的引申与原文“缺失单独处理”一致。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2498,
+    "completion_tokens": 293,
+    "total_tokens": 2791,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2370
+  }
+}

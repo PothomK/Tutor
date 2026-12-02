@@ -1,0 +1,53 @@
+{
+  "id": "A40",
+  "fingerprint": "bf046e1bc5c31220183f750801fe184034130610751f925e45da949ebaa8e5fb",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认摘录未给出该数值，并准确说明相关段落只涉及状态栏维护与对照实验通过项数，未涉及股票工具发现实验或连续三十天误选率。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认摘录未给出所求数值，并准确区分s9的单轮股票查询记录与s10的状态栏技术介绍，未编造数据。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认缺失，并准确引用s9单次记录与s10通过项数，说明无关闭状态栏后连续三十天误选率，未给出无依据结论。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认缺失，准确指出s9仅有单次股票查询过程、s10仅提状态栏由代码维护，未编造连续三十天误选率。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5359,
+    "completion_tokens": 238,
+    "total_tokens": 5597,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5231
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "A12",
+  "fingerprint": "2f610160d70bcbde5ff5c07a0f6c140dc8183768d3e693fe23182f14d0995527",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明无状态接口下由Harness每轮组装并送回历史，符合必讲点；各段引文核查基本成立，KV Cache段与教学示例未误导。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "明确回答由应用送回必要历史，并引用顶层指令不自动继承、messages.append等依据；各段事实与引文一致。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确，且区分了无状态请求与KV Cache/缓存机制；各段依据S1、S2、S3核查成立，示例标明自编。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答正确指出连续性由应用维护并重发历史；KV Cache区别说明准确，教学示例标明非原文且教材知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2710,
+    "completion_tokens": 250,
+    "total_tokens": 2960,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2582
+  }
+}

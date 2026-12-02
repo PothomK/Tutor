@@ -1,0 +1,81 @@
+{
+  "id": "A47",
+  "fingerprint": "d02d5d0468faf37523ee1727de41d0ac54d9f9985d98312f49e86323f16cb451",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确解释只断言调用过无法验证先查后退时序，先退后查也会通过；各段引文与论述一致，教学示例标明虚构且教材知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心点准确；断言对应属性段与S1一致；回归映射段引用S3的验证失真与信息反馈内容，虽与本题关联稍弱但未误述；示例标明虚构。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确说明只验证调用过不验证时机、结果和最终状态，先退后查仍通过；失败归因段引用S4/S5，与回归任务关联合理；示例标明虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心点准确；断言段引用S1与S6，S6支持先查账再重试等时序思想，未误述；首错归因段引用S4/S3合理；示例标明虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3884,
+    "completion_tokens": 285,
+    "total_tokens": 4169,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3756
+  }
+}

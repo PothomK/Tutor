@@ -1,0 +1,88 @@
+{
+  "id": "A34",
+  "fingerprint": "b768898ece8e72af027952a8063d880e30298054bab47a2bf57f397fd2a43d92",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：第一层排除不同平台同名工具、漏服务器下一级找不回；各段引文核查一致，教学示例机制有据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确；MCP-Zero 段与示例段均与 S1 引文相符，无关键事实错误。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确；MCP 两级发现段与按需加载段均有引文依据，示例机制正确。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确；但“召回损失不可由后续精排弥补”段用 S3 的 ANN/Recall 类比，S3 引文未涉及服务器过滤或工具比较，属无依据外推，该段不支持。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3486,
+    "completion_tokens": 273,
+    "total_tokens": 3759,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3358
+  }
+}

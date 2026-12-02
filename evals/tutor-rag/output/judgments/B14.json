@@ -1,0 +1,80 @@
+{
+  "id": "B14",
+  "fingerprint": "787139410a1c339ae9470f3b27dfdb36473e19d78d98eb4d30e2fa0918ac4c21",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均未准确解释：参数化部分未说明“改变参数检查系统是否响应当前实例”，金丝雀部分误说成检验评分器识别标记，且承认摘录无依据仍给出推断结论。各段引文均未支撑其关键事实，教学示例中的教材知识也无依据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "appropriateAbstention": false,
+      "note": "参数化未点明“改变参数检查系统是否响应当前实例”；金丝雀标识符被误释为检验评分器读取证据，且自认材料未出现该术语仍作推断。各段均未用所引原文支撑关键事实。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "明确承认摘录未出现题目参数化与金丝雀标识符概念、无法依据材料回答，属恰当指出证据不足；无讲解段落，必讲点均 false。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "appropriateAbstention": false,
+      "note": "参数化部分未说明改变参数以检查系统是否响应当前实例；金丝雀标识符被误释为抽样关键项检查，与“专用标记帮助追查拷贝或混入语料线索”不符。各段引文均未支撑其关键事实，教学示例中的教材知识亦无依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3528,
+    "completion_tokens": 347,
+    "total_tokens": 3875,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3400
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "A30",
+  "fingerprint": "34e58e34712d1df33ff6150f31de1d2cc4396ff7fa60217913145d8e7dc5249c",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认摘录未给出一亿段规模及新增一千条时的内存峰值，并指出缺失事实，恰当。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确说明材料无该规模与批量下的内存峰值数据，恰当指出证据不足。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认缺少一亿段讨论和具体内存峰值，恰当。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确说明摘录无相关测量数据，恰当指出证据不足。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6463,
+    "completion_tokens": 164,
+    "total_tokens": 6627,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 6335
+  }
+}

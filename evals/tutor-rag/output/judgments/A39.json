@@ -1,0 +1,80 @@
+{
+  "id": "A39",
+  "fingerprint": "7ab37e1d9ec15802185926bd661b6869f117a197ab71ea05e63555cbbfd6502f",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖有效期、超时行为、保存待办、暂停依赖操作、预授权方案及重复答复返回状态；第三段引用S3讲进度分离，与本题超时处理无直接依据，属无关扩展，扣该段；虚构示例明确标注且教材知识有据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答与HITL段均准确解释超时处理要点，引用S1/S2/S4核查基本成立；教学示例明确标注虚构，机制符合教材。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；待办与依赖动作分离解释合理；反馈数据段虽非必讲点但引用S1有据；虚构示例标注清楚且机制符合教材。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖必讲点；确认时机与进度分离两段引用S3有据但偏离本题重点，不额外加分；教学示例标注虚构且教材知识有据。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3557,
+    "completion_tokens": 290,
+    "total_tokens": 3847,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3429
+  }
+}

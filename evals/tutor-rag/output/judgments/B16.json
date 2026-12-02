@@ -1,0 +1,85 @@
+{
+  "id": "B16",
+  "fingerprint": "f6982c0a699cf68a7f87d224d0865fb3e202cb02ede59032188bb2299f1f7fca",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：匹配失败为直接错误、三次原样重试为恢复策略问题；并说明需检查调用前文件以区分字符串生成、并发修改、匹配规则理解错误。各段引文支持关键事实，教学示例标明虚构且知识有依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确覆盖，且区分直接错误、原因假设与后续症状；引用S1、S6支持字符串传递链排查。教学示例标明虚构，未误导。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确；正确区分直接错误与恢复策略问题，并说明检查调用前文件以区分三类原因。信息传递链段有S3支持，教学示例标明假设且知识有依据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确；匹配失败为直接错误、原样重试为恢复策略问题，并说明检查调用前文件区分三类原因。各段引文支持关键事实，教学示例标明非教材原文。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3908,
+    "completion_tokens": 316,
+    "total_tokens": 4224,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3780
+  }
+}

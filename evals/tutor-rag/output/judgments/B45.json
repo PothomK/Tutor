@@ -1,0 +1,85 @@
+{
+  "id": "B45",
+  "fingerprint": "aed80dc0685e50fda78b7cc4e2370330b1541cc98ac3095d7f983166994a84a4",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：文件级冲突用版本检查/独立工作副本，错误术语回到独立来源核对；各段引文与讲解一致，虚构示例已标注且教材知识有据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确覆盖；乐观锁、同质趋同与证据独立性讲解与所引原文相符，示例标明虚构且知识有据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点均准确；各段讲解与引文一致，示例明确标注教学虚构，未把无据内容当教材事实。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点均准确；同质趋同、乐观锁与工作副本隔离讲解有据，虚构示例已标注并回扣教材表述。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3640,
+    "completion_tokens": 262,
+    "total_tokens": 3902,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3512
+  }
+}

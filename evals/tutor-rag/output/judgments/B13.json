@@ -1,0 +1,81 @@
+{
+  "id": "B13",
+  "fingerprint": "4d0394d5eb169dbd1489ed70d97ae3fd68f0ce1022ea77ce4008b90211101f1b",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确区分数据库查订单状态与对话查告知，引用S1原文；分层与示例均有依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心点准确，引用S1；S3、S4支撑独立证据与分别验收，示例有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确解释两证据来源，引用S1；独立证据与示例均符合引文。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确区分状态与对话告知，引用S1；S3、S4支撑分别验收与独立取证。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3398,
+    "completion_tokens": 205,
+    "total_tokens": 3603,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3270
+  }
+}

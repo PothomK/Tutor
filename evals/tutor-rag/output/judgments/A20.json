@@ -1,0 +1,53 @@
+{
+  "id": "A20",
+  "fingerprint": "4dec557d3d2a62c12db5930727cbf54cb47aad7e7872fa874d5a30b4c0a4282c",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "必讲点为空；明确承认摘录未给出耗电数据，拒答恰当。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "必讲点为空；正确指出仅有缓存命中统计而无耗电数据，拒答恰当。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "必讲点为空；准确引用命中/token 数据并说明缺少耗电测量，拒答恰当。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "必讲点为空；明确说明摘录无耗电数值，拒答恰当。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6163,
+    "completion_tokens": 173,
+    "total_tokens": 6336,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 6035
+  }
+}

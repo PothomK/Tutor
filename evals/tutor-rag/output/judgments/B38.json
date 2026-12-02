@@ -1,0 +1,89 @@
+{
+  "id": "B38",
+  "fingerprint": "28de9f425b42236abbbfe878b7e57afac74110ed514332c30e851ebbac4a00de",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：共享目录适合较大中间产物与持久资料；跨组织需可解析标识、访问接口与授权，仅本地路径不够。各段引文核查基本成立，教学示例明确标注虚构且知识有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确。四类区域段虽引S2、S3，但S2表10-3与S3均支持区域划分描述；示例标注非原文且知识有依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确。上下文隔离段引S4、S5、S1，其中S1支持“约定谁拥有状态、谁可修改、怎样取得更新”，S4支持共享文件交换信息，S5支持共享空间持久与并发，核查成立；示例标注非原文。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确。首段引S5支持共享空间交换产物、用户授权上传下载及试错记录留工作区；区域段引S2、S3支持四类区域与共享空间持久、授权、并发；示例标注非原文且知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4279,
+    "completion_tokens": 349,
+    "total_tokens": 4628,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 4151
+  }
+}

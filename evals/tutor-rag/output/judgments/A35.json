@@ -1,0 +1,83 @@
+{
+  "id": "A35",
+  "fingerprint": "68c21f4cc90fba32c14b3ed7bfa4866fec5cb4bfb3c333c17dc38357c896f3b9",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明文字便于检索引用、图像保留布局与行列关系，并引用实验4-3说明纯文本易混淆柱顶金额与刻度、需读图核实；各段引文与所述事实相符，教学示例标明虚构且知识有据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一必讲点基本覆盖（文字检索引用、图像保留版面图表关系），但未提及PDF正文只描述趋势、精确金额在内嵌图片中需读图核实这一关键事实，第二必讲点记false；各段引文支持所述内容，示例标明假设。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确解释文字便于检索引用压缩、图像保留布局表格行列关系，第一点通过；但未涉及正文仅述趋势、精确金额在图片内需读图核实，第二点记false；引文与段落内容相符，示例标明虚构。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答点明文本便于检索引用且更紧凑、原图保留版面图表结构，并引用实验4-3说明OCR混淆柱顶数值与刻度、纯文本组未完整答对，隐含需读图核实精确数值；第二段补充文字为主文档提取更紧凑、需核对布局时保留图像；示例标明构造且知识有据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3462,
+    "completion_tokens": 364,
+    "total_tokens": 3826,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3334
+  }
+}

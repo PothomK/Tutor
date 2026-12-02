@@ -1,0 +1,81 @@
+{
+  "id": "B39",
+  "fingerprint": "3b5d809fc5125959a94678254615198e4cd686eef193ee4244cbc6c534baa373",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖只读审核、写入下一轮状态、保留失败证据；各段引文与讲解一致，教学示例标明假设且知识有依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确解释必讲点；但第二段引文标注含S4，S4原文并未支持“对照实验完成率提升”等说法，该段核查不通过；其余段基本有据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答只讲状态接口、通知和日志，未讲只读审核、将核实进展写入下一轮状态并保留失败证据，必讲点缺失；各段自身引文基本一致。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖必讲点；任务包与进展判断段引文一致，教学示例标明假设且教材知识有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5258,
+    "completion_tokens": 266,
+    "total_tokens": 5524,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5130
+  }
+}

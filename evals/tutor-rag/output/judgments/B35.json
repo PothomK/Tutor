@@ -1,0 +1,70 @@
+{
+  "id": "B35",
+  "fingerprint": "317f3f4cbd4f98d2f5302e76c799e6acde0d4a5656a37a77918f94d3d27a28de",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确给出只改数据时固定训练设置与Harness、只改Harness时固定模型与评估协议，符合必讲点；各段均只依据所引S1/S2/S3核查，事实无误；虚构示例明确标注且机制有S3依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "无讲解段落，必讲点缺失记false；且所引来源实际已含RSIGym三种对照条件，声称证据不足不成立，属不当拒答。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明只改数据固定训练设置与Harness、只改Harness固定另一方，符合必讲点；各段依据S1核查无误，虚构示例已标注。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "无讲解段落，必讲点缺失记false；所引s9已明确列出RSIGym三种对照条件，声称无法确定归因方法属不当拒答。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2063,
+    "completion_tokens": 274,
+    "total_tokens": 2337,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 1935
+  }
+}

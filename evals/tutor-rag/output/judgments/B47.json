@@ -1,0 +1,53 @@
+{
+  "id": "B47",
+  "fingerprint": "612ae06b6f945f03b69d12e9eb056856cb63459db1d042240ae7e462a855839f",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认材料未给出该 Cohen κ 数值，并准确列举了材料中实际存在的 60 题、分层成功率等内容，未编造结论。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确说明摘录只含 Rubric 与分层成功率等，未给出双盲复标 Cohen κ，恰当指出证据不足。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认摘录未提供该 κ 统计量，仅提及多源评判与一致性测量建议，未虚构数值。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认选段未给出该 Cohen κ 数值，并说明材料只涉及 Rubric、幻觉否决与成功率，恰当拒答。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5682,
+    "completion_tokens": 209,
+    "total_tokens": 5891,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5554
+  }
+}

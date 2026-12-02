@@ -1,0 +1,85 @@
+{
+  "id": "B30",
+  "fingerprint": "2640a9004be85c8606858b887d4f22009b487d0954b1adf19628bd725f7dfa5c",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：学生探索+教师多位置监督+成本主要教师推理；教师候选token概率作为细粒度依据。各段引文核查基本一致，教学示例标明虚构且知识有据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均覆盖且准确。第二段引S1/S2讲在轨蒸馏机制，S1支持学生探索与教师多位置监督；S2支持信号密度。教学示例标明自造，未误导。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确。第二段引S2/S1讲MOPD与逐位置监督，S2支持MOPD，S1支持学生探索与教师推理成本；教学示意标明虚构。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均准确。各段引文与S1/S2一致；教学示例标明非原文，256 token为示意数字，未冒充教材事实。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2868,
+    "completion_tokens": 296,
+    "total_tokens": 3164,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2740
+  }
+}

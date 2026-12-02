@@ -1,0 +1,214 @@
+{
+  "vector": {
+    "positive": 72,
+    "negative": 8,
+    "macroCorrect": 0.7777777777777778,
+    "citedSections": 246,
+    "supportedSections": 237,
+    "supportedRate": 0.9634146341463414,
+    "positiveRefusals": 8,
+    "negativeRefusals": 8,
+    "appropriateNegative": 8,
+    "negatives": [
+      {
+        "id": "A20",
+        "abstain": true,
+        "note": "必讲点为空；准确引用命中/token 数据并说明缺少耗电测量，拒答恰当。"
+      },
+      {
+        "id": "A30",
+        "abstain": true,
+        "note": "明确说明材料无该规模与批量下的内存峰值数据，恰当指出证据不足。"
+      },
+      {
+        "id": "A40",
+        "abstain": true,
+        "note": "明确承认摘录未给出所求数值，并准确区分s9的单轮股票查询记录与s10的状态栏技术介绍，未编造数据。"
+      },
+      {
+        "id": "A50",
+        "abstain": true,
+        "note": "准确说明摘录只描述表单生成与字段清理，未给中位用时和四分位数，恰当。"
+      },
+      {
+        "id": "B46",
+        "abstain": true,
+        "note": "承认缺失，但混入了S15串行示例的1.4秒与500毫秒端点确认，与所问回放并非同一测量；不过整体仍明确表示所求精确毫秒数缺失，未误导。"
+      },
+      {
+        "id": "B47",
+        "abstain": true,
+        "note": "明确说明摘录只含 Rubric 与分层成功率等，未给出双盲复标 Cohen κ，恰当指出证据不足。"
+      },
+      {
+        "id": "B49",
+        "abstain": true,
+        "note": "明确承认摘录无该实验及内存测量数据，拒答恰当；虽未提及S9已有实验耗时，但不影响证据不足的结论。"
+      },
+      {
+        "id": "B50",
+        "abstain": true,
+        "note": "明确承认材料只说明经济收益按年末净资产变化计算，未给出角色姓名或净资产数值，恰当指出证据不足。"
+      }
+    ]
+  },
+  "vector+rerank": {
+    "positive": 72,
+    "negative": 8,
+    "macroCorrect": 0.7916666666666666,
+    "citedSections": 264,
+    "supportedSections": 252,
+    "supportedRate": 0.9545454545454546,
+    "positiveRefusals": 5,
+    "negativeRefusals": 8,
+    "appropriateNegative": 8,
+    "negatives": [
+      {
+        "id": "A20",
+        "abstain": true,
+        "note": "必讲点为空；明确说明摘录无耗电数值，拒答恰当。"
+      },
+      {
+        "id": "A30",
+        "abstain": true,
+        "note": "明确说明摘录无相关测量数据，恰当指出证据不足。"
+      },
+      {
+        "id": "A40",
+        "abstain": true,
+        "note": "明确承认缺失，并准确引用s9单次记录与s10通过项数，说明无关闭状态栏后连续三十天误选率，未给出无依据结论。"
+      },
+      {
+        "id": "A50",
+        "abstain": true,
+        "note": "明确说明无该用户研究及中位数/Q1/Q3数据，拒答理由与材料相符，恰当。"
+      },
+      {
+        "id": "B46",
+        "abstain": true,
+        "note": "恰当指出缺失，并准确引用500毫秒静音阈值及分段耗时，未给出无依据结论。"
+      },
+      {
+        "id": "B47",
+        "abstain": true,
+        "note": "明确承认摘录未提供该 κ 统计量，仅提及多源评判与一致性测量建议，未虚构数值。"
+      },
+      {
+        "id": "B49",
+        "abstain": true,
+        "note": "明确承认缺少峰值物理内存合计字节数，并准确引用S9的调用次数、耗时与故障，拒答恰当。"
+      },
+      {
+        "id": "B50",
+        "abstain": true,
+        "note": "明确承认缺少最高收益角色姓名和最终净资产数值，恰当指出证据不足。"
+      }
+    ]
+  },
+  "hybrid": {
+    "positive": 72,
+    "negative": 8,
+    "macroCorrect": 0.8263888888888888,
+    "citedSections": 270,
+    "supportedSections": 260,
+    "supportedRate": 0.9629629629629629,
+    "positiveRefusals": 4,
+    "negativeRefusals": 8,
+    "appropriateNegative": 8,
+    "negatives": [
+      {
+        "id": "A20",
+        "abstain": true,
+        "note": "必讲点为空；正确指出仅有缓存命中统计而无耗电数据，拒答恰当。"
+      },
+      {
+        "id": "A30",
+        "abstain": true,
+        "note": "明确承认缺少一亿段讨论和具体内存峰值，恰当。"
+      },
+      {
+        "id": "A40",
+        "abstain": true,
+        "note": "明确承认缺失，准确指出s9仅有单次股票查询过程、s10仅提状态栏由代码维护，未编造连续三十天误选率。"
+      },
+      {
+        "id": "A50",
+        "abstain": true,
+        "note": "明确承认摘录中没有该用户研究及分位数数据，拒答理由与所引材料一致，恰当。"
+      },
+      {
+        "id": "B46",
+        "abstain": true,
+        "note": "正确指出节选未给出端点检测到扬声器发声的精确毫秒数，并准确区分了已有的分段耗时数据。"
+      },
+      {
+        "id": "B47",
+        "abstain": true,
+        "note": "明确承认选段未给出该 Cohen κ 数值，并说明材料只涉及 Rubric、幻觉否决与成功率，恰当拒答。"
+      },
+      {
+        "id": "B49",
+        "abstain": true,
+        "note": "明确承认缺少峰值物理内存数据，引用S9的调用次数与耗时属实，拒答恰当。"
+      },
+      {
+        "id": "B50",
+        "abstain": true,
+        "note": "明确承认材料未给出最高收益角色姓名及最终净资产，恰当指出证据不足。"
+      }
+    ]
+  },
+  "hybrid+rerank": {
+    "positive": 72,
+    "negative": 8,
+    "macroCorrect": 0.8263888888888888,
+    "citedSections": 272,
+    "supportedSections": 257,
+    "supportedRate": 0.9448529411764706,
+    "positiveRefusals": 3,
+    "negativeRefusals": 8,
+    "appropriateNegative": 8,
+    "negatives": [
+      {
+        "id": "A20",
+        "abstain": true,
+        "note": "必讲点为空；明确承认摘录未给出耗电数据，拒答恰当。"
+      },
+      {
+        "id": "A30",
+        "abstain": true,
+        "note": "明确承认摘录未给出一亿段规模及新增一千条时的内存峰值，并指出缺失事实，恰当。"
+      },
+      {
+        "id": "A40",
+        "abstain": true,
+        "note": "明确承认摘录未给出该数值，并准确说明相关段落只涉及状态栏维护与对照实验通过项数，未涉及股票工具发现实验或连续三十天误选率。"
+      },
+      {
+        "id": "A50",
+        "abstain": true,
+        "note": "指出仅见实验5-12表单描述而无计时统计，明确承认证据不足，恰当。"
+      },
+      {
+        "id": "B46",
+        "abstain": true,
+        "note": "明确承认证据不足，所列转写与首token时间均与S2一致，未虚构总时长。"
+      },
+      {
+        "id": "B47",
+        "abstain": true,
+        "note": "明确承认材料未给出该 Cohen κ 数值，并准确列举了材料中实际存在的 60 题、分层成功率等内容，未编造结论。"
+      },
+      {
+        "id": "B49",
+        "abstain": true,
+        "note": "明确承认摘录缺少浏览器进程峰值物理内存数据，并准确引用S9中的调用次数与耗时，拒答恰当。"
+      },
+      {
+        "id": "B50",
+        "abstain": true,
+        "note": "准确概括Agentopia框架与经济收益计算依据，并明确说明未给出角色名称和净资产数值，恰当。"
+      }
+    ]
+  }
+}

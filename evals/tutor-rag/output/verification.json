@@ -1,0 +1,31 @@
+{
+  "cases": 100,
+  "chunks": 968,
+  "retrievals": 800,
+  "lessons": 320,
+  "blindComparisons": 80,
+  "rerankStatuses": {
+    "disabled": 400,
+    "applied": 400
+  },
+  "repeatedCandidateOrderDisagreements": 0,
+  "sourceVerification": {
+    "mode": "id-inventory",
+    "evidenceMappingRecomputed": false,
+    "recordedPrivateChunksFileSha256": "3a0f09f23c856476c41887b3d1c8924fe962957d778542379087d774b9fa57e3",
+    "verifiedOrderedIdsSha256": "3f506e1dd36eabf5d364dd632039a3b584dcb20fa9a614f0d9b5674f6974529f"
+  },
+  "sha256LF": {
+    "data/part-a.json": "c04479186b988690400867e9d1cdb979335f5174683e57b1cc83608702c158b2",
+    "data/part-b.json": "971c113c33e31cdbe529dea42cc92abf31db9d9e09b0e42646f0857945b7f1c7",
+    "output/chunk-ids.json": "1f4e1148dc0da917eb5b47d2dbc7496e3d2da921e4922ddc44fad79e772c0f3d",
+    "output/qrels.json": "32dc5210473be6572abb99f09f3891d44730313ac18ad41579165b1836cb3d90",
+    "output/unmapped.json": "9da93c4547b0a0998cb64a2e93f1b17a2e16b45610422e3895711399a2c515c8",
+    "output/anchor-map.json": "f0f1ebaaac09869a248dcafe1edc5319db70ecdc72f5b63843faa795a1f93fb6",
+    "output/points.json": "4fce2be57e73a54d7e479e135cbba982903ab3d061a92e4a783ad514e91b01cf",
+    "output/index.json": "92f469cc10ab9ff89204037c824885799525432822db16f842a13bc70d470233",
+    "output/traces.jsonl": "cbc26b37bf57ec9930599e3844febc52ae95a354dab08545c1a2b68e15b8d8ce",
+    "output/metrics.json": "904e2d2f3ee5fd79520ebb0043941428e0fb88fead5658ec9f2f4f71bfc4b313",
+    "output/generation-metrics.json": "f96b795e79654d935588b47c75bb32c6daa31c29fc622555b3fd5755dbde47e6"
+  }
+}

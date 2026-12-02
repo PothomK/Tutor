@@ -1,0 +1,81 @@
+{
+  "id": "A15",
+  "fingerprint": "28e7e685e598f89a8bcc745243aea2e1f6ff5feed31cf084ddab47678fea084f",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确复述S1：按流程组织规则，把输入条件、处理顺序、异常出口写在对应阶段，并以退款为例说明查不到订单的异常出口。各段均与所引原文一致；教学示例明确标注虚构且教材知识有依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "未讲必讲点：没有说明按业务阶段把输入条件、处理顺序和异常出口放在一起，只泛谈业务约定、验证与停止条件。其余段落与引文基本相符，示例也标注为虚构。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "同样遗漏必讲点，未提出按阶段组织输入条件、处理顺序与异常出口。类别边界、阈值、金额、执行层检查等段落有原文依据，示例标注为教学示例。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "以渐进式披露和Harness异常出口作答，未讲必讲点“按业务阶段把输入条件、处理顺序和异常出口放在一起”。各段引文核查基本通过，示例明确标注虚构。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5021,
+    "completion_tokens": 309,
+    "total_tokens": 5330,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 4893
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "A21",
+  "fingerprint": "def39e839944f24322e122fafd74c10e56b0677d3e4dc83083310de3d67e00c5",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答只泛泛谈背景字段与维护成本，未准确讲出独立短笔记会丢失公司、职位、项目之间的关系（必讲点1 false）；也未提到段落重复事实导致更新需找全相关段落、避免新旧并存（必讲点2 false）。引文S1支持其字段与混合存储论述，但不足以覆盖两个必讲点。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖两个必讲点：拆分过细丢失公司/职位/项目关系，以及段落重复事实需找齐相关段落更新避免新旧并存。各段引文与所述事实一致，教学示例标明虚构且教材知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答与分节均准确解释两个必讲点，引文S2支持关系丢失与段落重复更新风险。教学示例明确标注虚构，教材知识有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "回答围绕字段丰富度与混合存储展开，未准确说明独立短笔记丢失公司、职位、项目关系（必讲点1 false），也未说明段落重复事实需找全相关段落以防新旧并存（必讲点2 false）。引文S1支持其字段论述，但未覆盖必讲点。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2802,
+    "completion_tokens": 354,
+    "total_tokens": 3156,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2674
+  }
+}

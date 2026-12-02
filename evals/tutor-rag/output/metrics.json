@@ -1,0 +1,2410 @@
+{
+  "dev/unanchored": {
+    "arms": {
+      "vector": {
+        "n": 20,
+        "answerable": 18,
+        "ndcgScored": 18,
+        "recall20": 0.7222222222222222,
+        "recallPool": 0.7222222222222222,
+        "coverage": 0.5833333333333334,
+        "complete": 0.5,
+        "ndcg": 0.5123010414944996,
+        "poolSize": 20,
+        "tokens": 5910.45,
+        "rerankInputs": 0,
+        "p50Ms": 245,
+        "p95Ms": 329,
+        "rerankStatuses": {
+          "disabled": 20
+        }
+      },
+      "vector+rerank": {
+        "n": 20,
+        "answerable": 18,
+        "ndcgScored": 18,
+        "recall20": 0.7222222222222222,
+        "recallPool": 0.7222222222222222,
+        "coverage": 0.5555555555555556,
+        "complete": 0.5,
+        "ndcg": 0.6105233182230955,
+        "poolSize": 20,
+        "tokens": 5907.35,
+        "rerankInputs": 20,
+        "p50Ms": 1142,
+        "p95Ms": 1406,
+        "rerankStatuses": {
+          "applied": 20
+        }
+      },
+      "hybrid": {
+        "n": 20,
+        "answerable": 18,
+        "ndcgScored": 18,
+        "recall20": 0.9444444444444444,
+        "recallPool": 0.9444444444444444,
+        "coverage": 0.6666666666666666,
+        "complete": 0.6111111111111112,
+        "ndcg": 0.6411447020597214,
+        "poolSize": 35.2,
+        "tokens": 5914.85,
+        "rerankInputs": 0,
+        "p50Ms": 668,
+        "p95Ms": 1189,
+        "rerankStatuses": {
+          "disabled": 20
+        }
+      },
+      "hybrid+rerank": {
+        "n": 20,
+        "answerable": 18,
+        "ndcgScored": 18,
+        "recall20": 0.9444444444444444,
+        "recallPool": 0.9444444444444444,
+        "coverage": 0.6666666666666666,
+        "complete": 0.6111111111111112,
+        "ndcg": 0.7506773414326076,
+        "poolSize": 35.2,
+        "tokens": 5893.7,
+        "rerankInputs": 35.2,
+        "p50Ms": 2313,
+        "p95Ms": 3258,
+        "rerankStatuses": {
+          "applied": 20
+        }
+      }
+    },
+    "types": {
+      "confusable": {
+        "vector": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.75,
+          "complete": 0.75,
+          "ndcg": 0.7527389984928038,
+          "poolSize": 20,
+          "tokens": 5950.5,
+          "rerankInputs": 0,
+          "p50Ms": 274,
+          "p95Ms": 329,
+          "rerankStatuses": {
+            "disabled": 4
+          }
+        },
+        "vector+rerank": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.75,
+          "complete": 0.75,
+          "ndcg": 0.7810126300009594,
+          "poolSize": 20,
+          "tokens": 5866.5,
+          "rerankInputs": 20,
+          "p50Ms": 1181,
+          "p95Ms": 1271,
+          "rerankStatuses": {
+            "applied": 4
+          }
+        },
+        "hybrid": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.5,
+          "complete": 0.5,
+          "ndcg": 0.5734276342655522,
+          "poolSize": 34,
+          "tokens": 5893.75,
+          "rerankInputs": 0,
+          "p50Ms": 701,
+          "p95Ms": 736,
+          "rerankStatuses": {
+            "disabled": 4
+          }
+        },
+        "hybrid+rerank": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.75,
+          "complete": 0.75,
+          "ndcg": 0.7763150610131764,
+          "poolSize": 34,
+          "tokens": 5935.5,
+          "rerankInputs": 34,
+          "p50Ms": 2236,
+          "p95Ms": 2467,
+          "rerankStatuses": {
+            "applied": 4
+          }
+        }
+      },
+      "insufficient": {
+        "vector": {
+          "n": 2,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 20,
+          "tokens": 5962.5,
+          "rerankInputs": 0,
+          "p50Ms": 184,
+          "p95Ms": 318,
+          "rerankStatuses": {
+            "disabled": 2
+          }
+        },
+        "vector+rerank": {
+          "n": 2,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 20,
+          "tokens": 5961,
+          "rerankInputs": 20,
+          "p50Ms": 1072,
+          "p95Ms": 1406,
+          "rerankStatuses": {
+            "applied": 2
+          }
+        },
+        "hybrid": {
+          "n": 2,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 35.5,
+          "tokens": 5934.5,
+          "rerankInputs": 0,
+          "p50Ms": 640,
+          "p95Ms": 1189,
+          "rerankStatuses": {
+            "disabled": 2
+          }
+        },
+        "hybrid+rerank": {
+          "n": 2,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 35.5,
+          "tokens": 5848,
+          "rerankInputs": 35.5,
+          "p50Ms": 2210,
+          "p95Ms": 2552,
+          "rerankStatuses": {
+            "applied": 2
+          }
+        }
+      },
+      "multi": {
+        "vector": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.5,
+          "recallPool": 0.5,
+          "coverage": 0.4,
+          "complete": 0.2,
+          "ndcg": 0.3754430630676099,
+          "poolSize": 20,
+          "tokens": 5879.8,
+          "rerankInputs": 0,
+          "p50Ms": 245,
+          "p95Ms": 285,
+          "rerankStatuses": {
+            "disabled": 5
+          }
+        },
+        "vector+rerank": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.5,
+          "recallPool": 0.5,
+          "coverage": 0.5,
+          "complete": 0.4,
+          "ndcg": 0.5226294385530916,
+          "poolSize": 20,
+          "tokens": 5879.2,
+          "rerankInputs": 20,
+          "p50Ms": 1135,
+          "p95Ms": 1174,
+          "rerankStatuses": {
+            "applied": 5
+          }
+        },
+        "hybrid": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.8,
+          "recallPool": 0.8,
+          "coverage": 0.5,
+          "complete": 0.4,
+          "ndcg": 0.4805966267195465,
+          "poolSize": 36,
+          "tokens": 5935.8,
+          "rerankInputs": 0,
+          "p50Ms": 668,
+          "p95Ms": 735,
+          "rerankStatuses": {
+            "disabled": 5
+          }
+        },
+        "hybrid+rerank": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.8,
+          "recallPool": 0.8,
+          "coverage": 0.5,
+          "complete": 0.4,
+          "ndcg": 0.6488153892673831,
+          "poolSize": 36,
+          "tokens": 5880.2,
+          "rerankInputs": 36,
+          "p50Ms": 2340,
+          "p95Ms": 3258,
+          "rerankStatuses": {
+            "applied": 5
+          }
+        }
+      },
+      "paraphrase": {
+        "vector": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.5,
+          "recallPool": 0.5,
+          "coverage": 0.5,
+          "complete": 0.4,
+          "ndcg": 0.34046353680405406,
+          "poolSize": 20,
+          "tokens": 5908,
+          "rerankInputs": 0,
+          "p50Ms": 318,
+          "p95Ms": 585,
+          "rerankStatuses": {
+            "disabled": 5
+          }
+        },
+        "vector+rerank": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.5,
+          "recallPool": 0.5,
+          "coverage": 0.5,
+          "complete": 0.4,
+          "ndcg": 0.5226294385530916,
+          "poolSize": 20,
+          "tokens": 5905.8,
+          "rerankInputs": 20,
+          "p50Ms": 1142,
+          "p95Ms": 3092,
+          "rerankStatuses": {
+            "applied": 5
+          }
+        },
+        "hybrid": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.9,
+          "complete": 0.8,
+          "ndcg": 0.782390243435921,
+          "poolSize": 36.4,
+          "tokens": 5916.2,
+          "rerankInputs": 0,
+          "p50Ms": 663,
+          "p95Ms": 1372,
+          "rerankStatuses": {
+            "disabled": 5
+          }
+        },
+        "hybrid+rerank": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.9,
+          "complete": 0.8,
+          "ndcg": 0.910130108543929,
+          "poolSize": 36.4,
+          "tokens": 5878.4,
+          "rerankInputs": 36.4,
+          "p50Ms": 2313,
+          "p95Ms": 3780,
+          "rerankStatuses": {
+            "applied": 5
+          }
+        }
+      },
+      "term": {
+        "vector": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.75,
+          "complete": 0.75,
+          "ndcg": 0.6577324383928643,
+          "poolSize": 20,
+          "tokens": 5885.75,
+          "rerankInputs": 0,
+          "p50Ms": 198,
+          "p95Ms": 299,
+          "rerankStatuses": {
+            "disabled": 4
+          }
+        },
+        "vector+rerank": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.5,
+          "complete": 0.5,
+          "ndcg": 0.659768705620241,
+          "poolSize": 20,
+          "tokens": 5958.5,
+          "rerankInputs": 20,
+          "p50Ms": 1085,
+          "p95Ms": 1256,
+          "rerankStatuses": {
+            "applied": 4
+          }
+        },
+        "hybrid": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.75,
+          "complete": 0.75,
+          "ndcg": 0.7329899373088596,
+          "poolSize": 33.75,
+          "tokens": 5898.25,
+          "rerankInputs": 0,
+          "p50Ms": 658,
+          "p95Ms": 1138,
+          "rerankStatuses": {
+            "disabled": 4
+          }
+        },
+        "hybrid+rerank": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.5,
+          "complete": 0.5,
+          "ndcg": 0.6530511031694174,
+          "poolSize": 33.75,
+          "tokens": 5910.75,
+          "rerankInputs": 33.75,
+          "p50Ms": 2134,
+          "p95Ms": 2430,
+          "rerankStatuses": {
+            "applied": 4
+          }
+        }
+      }
+    },
+    "paired": {
+      "vector+rerank minus vector": {
+        "coverage": {
+          "delta": -0.027777777777777776,
+          "ci95": [
+            -0.2222222222222222,
+            0.16666666666666666
+          ],
+          "win": 2,
+          "loss": 2
+        },
+        "complete": {
+          "delta": 0,
+          "ci95": [
+            -0.2222222222222222,
+            0.2222222222222222
+          ],
+          "win": 2,
+          "loss": 2
+        },
+        "ndcg": {
+          "delta": 0.09822227672859592,
+          "ci95": [
+            -0.04029242706550635,
+            0.23326494440904189
+          ],
+          "win": 7,
+          "loss": 3
+        },
+        "recall20": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "loss": 0
+        }
+      },
+      "hybrid+rerank minus hybrid": {
+        "coverage": {
+          "delta": 0.0,
+          "ci95": [
+            -0.16666666666666666,
+            0.16666666666666666
+          ],
+          "win": 1,
+          "loss": 1
+        },
+        "complete": {
+          "delta": 0,
+          "ci95": [
+            -0.16666666666666666,
+            0.16666666666666666
+          ],
+          "win": 1,
+          "loss": 1
+        },
+        "ndcg": {
+          "delta": 0.10953263937288617,
+          "ci95": [
+            0.002430186438379639,
+            0.2232348521328293
+          ],
+          "win": 8,
+          "loss": 2
+        },
+        "recall20": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "loss": 0
+        }
+      },
+      "hybrid minus vector": {
+        "coverage": {
+          "delta": 0.08333333333333333,
+          "ci95": [
+            -0.16666666666666666,
+            0.3333333333333333
+          ],
+          "win": 4,
+          "loss": 2
+        },
+        "complete": {
+          "delta": 0.1111111111111111,
+          "ci95": [
+            -0.16666666666666666,
+            0.3888888888888889
+          ],
+          "win": 4,
+          "loss": 2
+        },
+        "ndcg": {
+          "delta": 0.1288436605652218,
+          "ci95": [
+            -0.017137075859255748,
+            0.2800083189622121
+          ],
+          "win": 9,
+          "loss": 3
+        },
+        "recall20": {
+          "delta": 0.2222222222222222,
+          "ci95": [
+            0.05555555555555555,
+            0.4166666666666667
+          ],
+          "win": 5,
+          "loss": 0
+        }
+      },
+      "hybrid+rerank minus vector+rerank": {
+        "coverage": {
+          "delta": 0.1111111111111111,
+          "ci95": [
+            -0.027777777777777776,
+            0.2777777777777778
+          ],
+          "win": 3,
+          "loss": 1
+        },
+        "complete": {
+          "delta": 0.1111111111111111,
+          "ci95": [
+            -0.1111111111111111,
+            0.3333333333333333
+          ],
+          "win": 3,
+          "loss": 1
+        },
+        "ndcg": {
+          "delta": 0.14015402320951206,
+          "ci95": [
+            0.02848544290329495,
+            0.28487657544744405
+          ],
+          "win": 4,
+          "loss": 2
+        },
+        "recall20": {
+          "delta": 0.2222222222222222,
+          "ci95": [
+            0.05555555555555555,
+            0.4166666666666667
+          ],
+          "win": 5,
+          "loss": 0
+        }
+      }
+    }
+  },
+  "dev/anchored": {
+    "arms": {
+      "vector": {
+        "n": 20,
+        "answerable": 18,
+        "ndcgScored": 18,
+        "recall20": 0.7222222222222222,
+        "recallPool": 0.7222222222222222,
+        "coverage": 0.4166666666666667,
+        "complete": 0.3888888888888889,
+        "ndcg": 0.5123010414944996,
+        "poolSize": 20,
+        "tokens": 5853.45,
+        "rerankInputs": 0,
+        "p50Ms": 233,
+        "p95Ms": 407,
+        "rerankStatuses": {
+          "disabled": 20
+        }
+      },
+      "vector+rerank": {
+        "n": 20,
+        "answerable": 18,
+        "ndcgScored": 18,
+        "recall20": 0.7222222222222222,
+        "recallPool": 0.7222222222222222,
+        "coverage": 0.5277777777777778,
+        "complete": 0.5,
+        "ndcg": 0.6105233182230955,
+        "poolSize": 20,
+        "tokens": 5852.4,
+        "rerankInputs": 20,
+        "p50Ms": 1125,
+        "p95Ms": 1402,
+        "rerankStatuses": {
+          "applied": 20
+        }
+      },
+      "hybrid": {
+        "n": 20,
+        "answerable": 18,
+        "ndcgScored": 18,
+        "recall20": 0.9444444444444444,
+        "recallPool": 0.9444444444444444,
+        "coverage": 0.4722222222222222,
+        "complete": 0.4444444444444444,
+        "ndcg": 0.6411447020597214,
+        "poolSize": 35.2,
+        "tokens": 5878.3,
+        "rerankInputs": 0,
+        "p50Ms": 667,
+        "p95Ms": 1187,
+        "rerankStatuses": {
+          "disabled": 20
+        }
+      },
+      "hybrid+rerank": {
+        "n": 20,
+        "answerable": 18,
+        "ndcgScored": 18,
+        "recall20": 0.9444444444444444,
+        "recallPool": 0.9444444444444444,
+        "coverage": 0.6388888888888888,
+        "complete": 0.6111111111111112,
+        "ndcg": 0.7506773414326076,
+        "poolSize": 35.2,
+        "tokens": 5838.05,
+        "rerankInputs": 35.2,
+        "p50Ms": 2262,
+        "p95Ms": 3298,
+        "rerankStatuses": {
+          "applied": 20
+        }
+      }
+    },
+    "types": {
+      "confusable": {
+        "vector": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.5,
+          "complete": 0.5,
+          "ndcg": 0.7527389984928038,
+          "poolSize": 20,
+          "tokens": 5754,
+          "rerankInputs": 0,
+          "p50Ms": 305,
+          "p95Ms": 317,
+          "rerankStatuses": {
+            "disabled": 4
+          }
+        },
+        "vector+rerank": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.5,
+          "complete": 0.5,
+          "ndcg": 0.7810126300009594,
+          "poolSize": 20,
+          "tokens": 5823.75,
+          "rerankInputs": 20,
+          "p50Ms": 1091,
+          "p95Ms": 1204,
+          "rerankStatuses": {
+            "applied": 4
+          }
+        },
+        "hybrid": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.25,
+          "complete": 0.25,
+          "ndcg": 0.5734276342655522,
+          "poolSize": 34,
+          "tokens": 5901,
+          "rerankInputs": 0,
+          "p50Ms": 710,
+          "p95Ms": 799,
+          "rerankStatuses": {
+            "disabled": 4
+          }
+        },
+        "hybrid+rerank": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.5,
+          "complete": 0.5,
+          "ndcg": 0.7763150610131764,
+          "poolSize": 34,
+          "tokens": 5830,
+          "rerankInputs": 34,
+          "p50Ms": 2188,
+          "p95Ms": 2389,
+          "rerankStatuses": {
+            "applied": 4
+          }
+        }
+      },
+      "insufficient": {
+        "vector": {
+          "n": 2,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 20,
+          "tokens": 5930,
+          "rerankInputs": 0,
+          "p50Ms": 195,
+          "p95Ms": 330,
+          "rerankStatuses": {
+            "disabled": 2
+          }
+        },
+        "vector+rerank": {
+          "n": 2,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 20,
+          "tokens": 5877,
+          "rerankInputs": 20,
+          "p50Ms": 1020,
+          "p95Ms": 1402,
+          "rerankStatuses": {
+            "applied": 2
+          }
+        },
+        "hybrid": {
+          "n": 2,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 35.5,
+          "tokens": 5903,
+          "rerankInputs": 0,
+          "p50Ms": 643,
+          "p95Ms": 1187,
+          "rerankStatuses": {
+            "disabled": 2
+          }
+        },
+        "hybrid+rerank": {
+          "n": 2,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 35.5,
+          "tokens": 5874.5,
+          "rerankInputs": 35.5,
+          "p50Ms": 2256,
+          "p95Ms": 3298,
+          "rerankStatuses": {
+            "applied": 2
+          }
+        }
+      },
+      "multi": {
+        "vector": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.5,
+          "recallPool": 0.5,
+          "coverage": 0.3,
+          "complete": 0.2,
+          "ndcg": 0.3754430630676099,
+          "poolSize": 20,
+          "tokens": 5811.8,
+          "rerankInputs": 0,
+          "p50Ms": 220,
+          "p95Ms": 407,
+          "rerankStatuses": {
+            "disabled": 5
+          }
+        },
+        "vector+rerank": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.5,
+          "recallPool": 0.5,
+          "coverage": 0.3,
+          "complete": 0.2,
+          "ndcg": 0.5226294385530916,
+          "poolSize": 20,
+          "tokens": 5871.6,
+          "rerankInputs": 20,
+          "p50Ms": 1107,
+          "p95Ms": 1134,
+          "rerankStatuses": {
+            "applied": 5
+          }
+        },
+        "hybrid": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.8,
+          "recallPool": 0.8,
+          "coverage": 0.3,
+          "complete": 0.2,
+          "ndcg": 0.4805966267195465,
+          "poolSize": 36,
+          "tokens": 5856.8,
+          "rerankInputs": 0,
+          "p50Ms": 667,
+          "p95Ms": 772,
+          "rerankStatuses": {
+            "disabled": 5
+          }
+        },
+        "hybrid+rerank": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.8,
+          "recallPool": 0.8,
+          "coverage": 0.3,
+          "complete": 0.2,
+          "ndcg": 0.6488153892673831,
+          "poolSize": 36,
+          "tokens": 5800.8,
+          "rerankInputs": 36,
+          "p50Ms": 2267,
+          "p95Ms": 3273,
+          "rerankStatuses": {
+            "applied": 5
+          }
+        }
+      },
+      "paraphrase": {
+        "vector": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.5,
+          "recallPool": 0.5,
+          "coverage": 0.4,
+          "complete": 0.4,
+          "ndcg": 0.34046353680405406,
+          "poolSize": 20,
+          "tokens": 5889.8,
+          "rerankInputs": 0,
+          "p50Ms": 224,
+          "p95Ms": 555,
+          "rerankStatuses": {
+            "disabled": 5
+          }
+        },
+        "vector+rerank": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 0.5,
+          "recallPool": 0.5,
+          "coverage": 0.6,
+          "complete": 0.6,
+          "ndcg": 0.5226294385530916,
+          "poolSize": 20,
+          "tokens": 5873.6,
+          "rerankInputs": 20,
+          "p50Ms": 1153,
+          "p95Ms": 2881,
+          "rerankStatuses": {
+            "applied": 5
+          }
+        },
+        "hybrid": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.8,
+          "complete": 0.8,
+          "ndcg": 0.782390243435921,
+          "poolSize": 36.4,
+          "tokens": 5859,
+          "rerankInputs": 0,
+          "p50Ms": 684,
+          "p95Ms": 1456,
+          "rerankStatuses": {
+            "disabled": 5
+          }
+        },
+        "hybrid+rerank": {
+          "n": 5,
+          "answerable": 5,
+          "ndcgScored": 5,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 1.0,
+          "complete": 1,
+          "ndcg": 0.910130108543929,
+          "poolSize": 36.4,
+          "tokens": 5862.6,
+          "rerankInputs": 36.4,
+          "p50Ms": 2422,
+          "p95Ms": 4275,
+          "rerankStatuses": {
+            "applied": 5
+          }
+        }
+      },
+      "term": {
+        "vector": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.5,
+          "complete": 0.5,
+          "ndcg": 0.6577324383928643,
+          "poolSize": 20,
+          "tokens": 5921.25,
+          "rerankInputs": 0,
+          "p50Ms": 229,
+          "p95Ms": 263,
+          "rerankStatuses": {
+            "disabled": 4
+          }
+        },
+        "vector+rerank": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.75,
+          "complete": 0.75,
+          "ndcg": 0.659768705620241,
+          "poolSize": 20,
+          "tokens": 5818.25,
+          "rerankInputs": 20,
+          "p50Ms": 1186,
+          "p95Ms": 1330,
+          "rerankStatuses": {
+            "applied": 4
+          }
+        },
+        "hybrid": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.5,
+          "complete": 0.5,
+          "ndcg": 0.7329899373088596,
+          "poolSize": 33.75,
+          "tokens": 5894.25,
+          "rerankInputs": 0,
+          "p50Ms": 630,
+          "p95Ms": 908,
+          "rerankStatuses": {
+            "disabled": 4
+          }
+        },
+        "hybrid+rerank": {
+          "n": 4,
+          "answerable": 4,
+          "ndcgScored": 4,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.75,
+          "complete": 0.75,
+          "ndcg": 0.6530511031694174,
+          "poolSize": 33.75,
+          "tokens": 5843.75,
+          "rerankInputs": 33.75,
+          "p50Ms": 2143,
+          "p95Ms": 2262,
+          "rerankStatuses": {
+            "applied": 4
+          }
+        }
+      }
+    },
+    "paired": {
+      "vector+rerank minus vector": {
+        "coverage": {
+          "delta": 0.1111111111111111,
+          "ci95": [
+            -0.1111111111111111,
+            0.3333333333333333
+          ],
+          "win": 3,
+          "loss": 1
+        },
+        "complete": {
+          "delta": 0.1111111111111111,
+          "ci95": [
+            -0.1111111111111111,
+            0.3333333333333333
+          ],
+          "win": 3,
+          "loss": 1
+        },
+        "ndcg": {
+          "delta": 0.09822227672859592,
+          "ci95": [
+            -0.04029242706550635,
+            0.23326494440904189
+          ],
+          "win": 7,
+          "loss": 3
+        },
+        "recall20": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "loss": 0
+        }
+      },
+      "hybrid+rerank minus hybrid": {
+        "coverage": {
+          "delta": 0.16666666666666666,
+          "ci95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "win": 3,
+          "loss": 0
+        },
+        "complete": {
+          "delta": 0.16666666666666666,
+          "ci95": [
+            0.0,
+            0.3333333333333333
+          ],
+          "win": 3,
+          "loss": 0
+        },
+        "ndcg": {
+          "delta": 0.10953263937288617,
+          "ci95": [
+            0.002430186438379639,
+            0.2232348521328293
+          ],
+          "win": 8,
+          "loss": 2
+        },
+        "recall20": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "loss": 0
+        }
+      },
+      "hybrid minus vector": {
+        "coverage": {
+          "delta": 0.05555555555555555,
+          "ci95": [
+            -0.1111111111111111,
+            0.2222222222222222
+          ],
+          "win": 2,
+          "loss": 1
+        },
+        "complete": {
+          "delta": 0.05555555555555555,
+          "ci95": [
+            -0.1111111111111111,
+            0.2222222222222222
+          ],
+          "win": 2,
+          "loss": 1
+        },
+        "ndcg": {
+          "delta": 0.1288436605652218,
+          "ci95": [
+            -0.017137075859255748,
+            0.2800083189622121
+          ],
+          "win": 9,
+          "loss": 3
+        },
+        "recall20": {
+          "delta": 0.2222222222222222,
+          "ci95": [
+            0.05555555555555555,
+            0.4166666666666667
+          ],
+          "win": 5,
+          "loss": 0
+        }
+      },
+      "hybrid+rerank minus vector+rerank": {
+        "coverage": {
+          "delta": 0.1111111111111111,
+          "ci95": [
+            0.0,
+            0.2777777777777778
+          ],
+          "win": 2,
+          "loss": 0
+        },
+        "complete": {
+          "delta": 0.1111111111111111,
+          "ci95": [
+            0.0,
+            0.2777777777777778
+          ],
+          "win": 2,
+          "loss": 0
+        },
+        "ndcg": {
+          "delta": 0.14015402320951206,
+          "ci95": [
+            0.02848544290329495,
+            0.28487657544744405
+          ],
+          "win": 4,
+          "loss": 2
+        },
+        "recall20": {
+          "delta": 0.2222222222222222,
+          "ci95": [
+            0.05555555555555555,
+            0.4166666666666667
+          ],
+          "win": 5,
+          "loss": 0
+        }
+      }
+    }
+  },
+  "test/unanchored": {
+    "arms": {
+      "vector": {
+        "n": 80,
+        "answerable": 72,
+        "ndcgScored": 71,
+        "recall20": 0.8263888888888888,
+        "recallPool": 0.8263888888888888,
+        "coverage": 0.7291666666666666,
+        "complete": 0.7083333333333334,
+        "ndcg": 0.6018590735903172,
+        "poolSize": 20,
+        "tokens": 5886.45,
+        "rerankInputs": 0,
+        "p50Ms": 249,
+        "p95Ms": 485,
+        "rerankStatuses": {
+          "disabled": 80
+        }
+      },
+      "vector+rerank": {
+        "n": 80,
+        "answerable": 72,
+        "ndcgScored": 71,
+        "recall20": 0.8263888888888888,
+        "recallPool": 0.8263888888888888,
+        "coverage": 0.7638888888888888,
+        "complete": 0.75,
+        "ndcg": 0.7479091850696312,
+        "poolSize": 20,
+        "tokens": 5893.4375,
+        "rerankInputs": 20,
+        "p50Ms": 1140,
+        "p95Ms": 2262,
+        "rerankStatuses": {
+          "applied": 80
+        }
+      },
+      "hybrid": {
+        "n": 80,
+        "answerable": 72,
+        "ndcgScored": 71,
+        "recall20": 0.9444444444444444,
+        "recallPool": 0.9583333333333334,
+        "coverage": 0.8680555555555556,
+        "complete": 0.8472222222222222,
+        "ndcg": 0.7877855320866418,
+        "poolSize": 35.1875,
+        "tokens": 5901.275,
+        "rerankInputs": 0,
+        "p50Ms": 686,
+        "p95Ms": 1041,
+        "rerankStatuses": {
+          "disabled": 80
+        }
+      },
+      "hybrid+rerank": {
+        "n": 80,
+        "answerable": 72,
+        "ndcgScored": 71,
+        "recall20": 0.9444444444444444,
+        "recallPool": 0.9583333333333334,
+        "coverage": 0.8680555555555556,
+        "complete": 0.8472222222222222,
+        "ndcg": 0.8448747917398353,
+        "poolSize": 35.1875,
+        "tokens": 5896.675,
+        "rerankInputs": 35.1875,
+        "p50Ms": 2303,
+        "p95Ms": 2807,
+        "rerankStatuses": {
+          "applied": 80
+        }
+      }
+    },
+    "types": {
+      "confusable": {
+        "vector": {
+          "n": 19,
+          "answerable": 19,
+          "ndcgScored": 18,
+          "recall20": 0.8421052631578947,
+          "recallPool": 0.8421052631578947,
+          "coverage": 0.6842105263157895,
+          "complete": 0.6842105263157895,
+          "ndcg": 0.5818119304853704,
+          "poolSize": 20,
+          "tokens": 5908.631578947368,
+          "rerankInputs": 0,
+          "p50Ms": 253,
+          "p95Ms": 602,
+          "rerankStatuses": {
+            "disabled": 19
+          }
+        },
+        "vector+rerank": {
+          "n": 19,
+          "answerable": 19,
+          "ndcgScored": 18,
+          "recall20": 0.8421052631578947,
+          "recallPool": 0.8421052631578947,
+          "coverage": 0.6842105263157895,
+          "complete": 0.6842105263157895,
+          "ndcg": 0.725226326768659,
+          "poolSize": 20,
+          "tokens": 5891.684210526316,
+          "rerankInputs": 20,
+          "p50Ms": 1126,
+          "p95Ms": 2282,
+          "rerankStatuses": {
+            "applied": 19
+          }
+        },
+        "hybrid": {
+          "n": 19,
+          "answerable": 19,
+          "ndcgScored": 18,
+          "recall20": 0.8947368421052632,
+          "recallPool": 0.8947368421052632,
+          "coverage": 0.7894736842105263,
+          "complete": 0.7894736842105263,
+          "ndcg": 0.7539264778418889,
+          "poolSize": 35.578947368421055,
+          "tokens": 5883.315789473684,
+          "rerankInputs": 0,
+          "p50Ms": 700,
+          "p95Ms": 1096,
+          "rerankStatuses": {
+            "disabled": 19
+          }
+        },
+        "hybrid+rerank": {
+          "n": 19,
+          "answerable": 19,
+          "ndcgScored": 18,
+          "recall20": 0.8947368421052632,
+          "recallPool": 0.8947368421052632,
+          "coverage": 0.6842105263157895,
+          "complete": 0.6842105263157895,
+          "ndcg": 0.7490358543234307,
+          "poolSize": 35.578947368421055,
+          "tokens": 5890.789473684211,
+          "rerankInputs": 35.578947368421055,
+          "p50Ms": 2303,
+          "p95Ms": 3633,
+          "rerankStatuses": {
+            "applied": 19
+          }
+        }
+      },
+      "insufficient": {
+        "vector": {
+          "n": 8,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 20,
+          "tokens": 5874.625,
+          "rerankInputs": 0,
+          "p50Ms": 231,
+          "p95Ms": 292,
+          "rerankStatuses": {
+            "disabled": 8
+          }
+        },
+        "vector+rerank": {
+          "n": 8,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 20,
+          "tokens": 5880.625,
+          "rerankInputs": 20,
+          "p50Ms": 1114,
+          "p95Ms": 1233,
+          "rerankStatuses": {
+            "applied": 8
+          }
+        },
+        "hybrid": {
+          "n": 8,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 35.75,
+          "tokens": 5909.875,
+          "rerankInputs": 0,
+          "p50Ms": 704,
+          "p95Ms": 972,
+          "rerankStatuses": {
+            "disabled": 8
+          }
+        },
+        "hybrid+rerank": {
+          "n": 8,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 35.75,
+          "tokens": 5913,
+          "rerankInputs": 35.75,
+          "p50Ms": 2268,
+          "p95Ms": 2434,
+          "rerankStatuses": {
+            "applied": 8
+          }
+        }
+      },
+      "multi": {
+        "vector": {
+          "n": 15,
+          "answerable": 15,
+          "ndcgScored": 15,
+          "recall20": 0.8,
+          "recallPool": 0.8,
+          "coverage": 0.7333333333333333,
+          "complete": 0.6666666666666666,
+          "ndcg": 0.5785091201313035,
+          "poolSize": 20,
+          "tokens": 5874,
+          "rerankInputs": 0,
+          "p50Ms": 244,
+          "p95Ms": 1168,
+          "rerankStatuses": {
+            "disabled": 15
+          }
+        },
+        "vector+rerank": {
+          "n": 15,
+          "answerable": 15,
+          "ndcgScored": 15,
+          "recall20": 0.8,
+          "recallPool": 0.8,
+          "coverage": 0.7666666666666667,
+          "complete": 0.7333333333333333,
+          "ndcg": 0.7241198366787943,
+          "poolSize": 20,
+          "tokens": 5921.933333333333,
+          "rerankInputs": 20,
+          "p50Ms": 1140,
+          "p95Ms": 2325,
+          "rerankStatuses": {
+            "applied": 15
+          }
+        },
+        "hybrid": {
+          "n": 15,
+          "answerable": 15,
+          "ndcgScored": 15,
+          "recall20": 0.9,
+          "recallPool": 0.9666666666666667,
+          "coverage": 0.8,
+          "complete": 0.7333333333333333,
+          "ndcg": 0.767913062117095,
+          "poolSize": 34.53333333333333,
+          "tokens": 5919.666666666667,
+          "rerankInputs": 0,
+          "p50Ms": 686,
+          "p95Ms": 1999,
+          "rerankStatuses": {
+            "disabled": 15
+          }
+        },
+        "hybrid+rerank": {
+          "n": 15,
+          "answerable": 15,
+          "ndcgScored": 15,
+          "recall20": 0.9,
+          "recallPool": 0.9666666666666667,
+          "coverage": 0.8666666666666667,
+          "complete": 0.8,
+          "ndcg": 0.7971151031459365,
+          "poolSize": 34.53333333333333,
+          "tokens": 5904,
+          "rerankInputs": 34.53333333333333,
+          "p50Ms": 2239,
+          "p95Ms": 3127,
+          "rerankStatuses": {
+            "applied": 15
+          }
+        }
+      },
+      "paraphrase": {
+        "vector": {
+          "n": 18,
+          "answerable": 18,
+          "ndcgScored": 18,
+          "recall20": 0.7777777777777778,
+          "recallPool": 0.7777777777777778,
+          "coverage": 0.6666666666666666,
+          "complete": 0.6666666666666666,
+          "ndcg": 0.5183663297612734,
+          "poolSize": 20,
+          "tokens": 5868.166666666667,
+          "rerankInputs": 0,
+          "p50Ms": 225,
+          "p95Ms": 336,
+          "rerankStatuses": {
+            "disabled": 18
+          }
+        },
+        "vector+rerank": {
+          "n": 18,
+          "answerable": 18,
+          "ndcgScored": 18,
+          "recall20": 0.7777777777777778,
+          "recallPool": 0.7777777777777778,
+          "coverage": 0.7222222222222222,
+          "complete": 0.7222222222222222,
+          "ndcg": 0.7360114526904077,
+          "poolSize": 20,
+          "tokens": 5882.111111111111,
+          "rerankInputs": 20,
+          "p50Ms": 1122,
+          "p95Ms": 2304,
+          "rerankStatuses": {
+            "applied": 18
+          }
+        },
+        "hybrid": {
+          "n": 18,
+          "answerable": 18,
+          "ndcgScored": 18,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.9444444444444444,
+          "complete": 0.9444444444444444,
+          "ndcg": 0.7964707850593945,
+          "poolSize": 35.55555555555556,
+          "tokens": 5933.333333333333,
+          "rerankInputs": 0,
+          "p50Ms": 663,
+          "p95Ms": 990,
+          "rerankStatuses": {
+            "disabled": 18
+          }
+        },
+        "hybrid+rerank": {
+          "n": 18,
+          "answerable": 18,
+          "ndcgScored": 18,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.9444444444444444,
+          "complete": 0.9444444444444444,
+          "ndcg": 0.9377297723332664,
+          "poolSize": 35.55555555555556,
+          "tokens": 5895.166666666667,
+          "rerankInputs": 35.55555555555556,
+          "p50Ms": 2307,
+          "p95Ms": 2755,
+          "rerankStatuses": {
+            "applied": 18
+          }
+        }
+      },
+      "term": {
+        "vector": {
+          "n": 20,
+          "answerable": 20,
+          "ndcgScored": 20,
+          "recall20": 0.875,
+          "recallPool": 0.875,
+          "coverage": 0.825,
+          "complete": 0.8,
+          "ndcg": 0.7125574369251692,
+          "poolSize": 20,
+          "tokens": 5895.9,
+          "rerankInputs": 0,
+          "p50Ms": 261,
+          "p95Ms": 651,
+          "rerankStatuses": {
+            "disabled": 20
+          }
+        },
+        "vector+rerank": {
+          "n": 20,
+          "answerable": 20,
+          "ndcgScored": 20,
+          "recall20": 0.875,
+          "recallPool": 0.875,
+          "coverage": 0.875,
+          "complete": 0.85,
+          "ndcg": 0.7968737279749352,
+          "poolSize": 20,
+          "tokens": 5889.05,
+          "rerankInputs": 20,
+          "p50Ms": 1154,
+          "p95Ms": 2262,
+          "rerankStatuses": {
+            "applied": 20
+          }
+        },
+        "hybrid": {
+          "n": 20,
+          "answerable": 20,
+          "ndcgScored": 20,
+          "recall20": 0.975,
+          "recallPool": 0.975,
+          "coverage": 0.925,
+          "complete": 0.9,
+          "ndcg": 0.8253463057086022,
+          "poolSize": 34.75,
+          "tokens": 5872.25,
+          "rerankInputs": 0,
+          "p50Ms": 685,
+          "p95Ms": 865,
+          "rerankStatuses": {
+            "disabled": 20
+          }
+        },
+        "hybrid+rerank": {
+          "n": 20,
+          "answerable": 20,
+          "ndcgScored": 20,
+          "recall20": 0.975,
+          "recallPool": 0.975,
+          "coverage": 0.975,
+          "complete": 0.95,
+          "ndcg": 0.8833801193259355,
+          "poolSize": 34.75,
+          "tokens": 5891.6,
+          "rerankInputs": 34.75,
+          "p50Ms": 2306,
+          "p95Ms": 3281,
+          "rerankStatuses": {
+            "applied": 20
+          }
+        }
+      }
+    },
+    "paired": {
+      "vector+rerank minus vector": {
+        "coverage": {
+          "delta": 0.034722222222222224,
+          "ci95": [
+            -0.027777777777777776,
+            0.10416666666666667
+          ],
+          "win": 5,
+          "loss": 2
+        },
+        "complete": {
+          "delta": 0.041666666666666664,
+          "ci95": [
+            -0.027777777777777776,
+            0.1111111111111111
+          ],
+          "win": 5,
+          "loss": 2
+        },
+        "ndcg": {
+          "delta": 0.146050111479314,
+          "ci95": [
+            0.0843095368976825,
+            0.21379358391577225
+          ],
+          "win": 26,
+          "loss": 9
+        },
+        "recall20": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "loss": 0
+        }
+      },
+      "hybrid+rerank minus hybrid": {
+        "coverage": {
+          "delta": 0.0,
+          "ci95": [
+            -0.06944444444444445,
+            0.06944444444444445
+          ],
+          "win": 4,
+          "loss": 4
+        },
+        "complete": {
+          "delta": 0,
+          "ci95": [
+            -0.06944444444444445,
+            0.06944444444444445
+          ],
+          "win": 3,
+          "loss": 3
+        },
+        "ndcg": {
+          "delta": 0.057089259653193405,
+          "ci95": [
+            -0.006999543631494357,
+            0.12441683854094696
+          ],
+          "win": 21,
+          "loss": 11
+        },
+        "recall20": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "loss": 0
+        }
+      },
+      "hybrid minus vector": {
+        "coverage": {
+          "delta": 0.1388888888888889,
+          "ci95": [
+            0.034722222222222224,
+            0.24305555555555555
+          ],
+          "win": 14,
+          "loss": 3
+        },
+        "complete": {
+          "delta": 0.1388888888888889,
+          "ci95": [
+            0.041666666666666664,
+            0.25
+          ],
+          "win": 13,
+          "loss": 3
+        },
+        "ndcg": {
+          "delta": 0.18592645849632464,
+          "ci95": [
+            0.12509749420532723,
+            0.25105560931496107
+          ],
+          "win": 36,
+          "loss": 7
+        },
+        "recall20": {
+          "delta": 0.11805555555555555,
+          "ci95": [
+            0.04861111111111111,
+            0.19444444444444445
+          ],
+          "win": 9,
+          "loss": 0
+        }
+      },
+      "hybrid+rerank minus vector+rerank": {
+        "coverage": {
+          "delta": 0.10416666666666667,
+          "ci95": [
+            0.027777777777777776,
+            0.1875
+          ],
+          "win": 9,
+          "loss": 1
+        },
+        "complete": {
+          "delta": 0.09722222222222222,
+          "ci95": [
+            0.027777777777777776,
+            0.18055555555555555
+          ],
+          "win": 8,
+          "loss": 1
+        },
+        "ndcg": {
+          "delta": 0.09696560667020404,
+          "ci95": [
+            0.03260256061990402,
+            0.16704803181710495
+          ],
+          "win": 9,
+          "loss": 6
+        },
+        "recall20": {
+          "delta": 0.11805555555555555,
+          "ci95": [
+            0.04861111111111111,
+            0.19444444444444445
+          ],
+          "win": 9,
+          "loss": 0
+        }
+      }
+    }
+  },
+  "test/anchored": {
+    "arms": {
+      "vector": {
+        "n": 80,
+        "answerable": 72,
+        "ndcgScored": 71,
+        "recall20": 0.8263888888888888,
+        "recallPool": 0.8263888888888888,
+        "coverage": 0.5833333333333334,
+        "complete": 0.5694444444444444,
+        "ndcg": 0.6018590735903172,
+        "poolSize": 20,
+        "tokens": 5851.2875,
+        "rerankInputs": 0,
+        "p50Ms": 238,
+        "p95Ms": 430,
+        "rerankStatuses": {
+          "disabled": 80
+        }
+      },
+      "vector+rerank": {
+        "n": 80,
+        "answerable": 72,
+        "ndcgScored": 71,
+        "recall20": 0.8263888888888888,
+        "recallPool": 0.8263888888888888,
+        "coverage": 0.6388888888888888,
+        "complete": 0.625,
+        "ndcg": 0.7479091850696312,
+        "poolSize": 20,
+        "tokens": 5851.575,
+        "rerankInputs": 20,
+        "p50Ms": 1124,
+        "p95Ms": 1802,
+        "rerankStatuses": {
+          "applied": 80
+        }
+      },
+      "hybrid": {
+        "n": 80,
+        "answerable": 72,
+        "ndcgScored": 71,
+        "recall20": 0.9444444444444444,
+        "recallPool": 0.9583333333333334,
+        "coverage": 0.6666666666666666,
+        "complete": 0.6527777777777778,
+        "ndcg": 0.7877855320866418,
+        "poolSize": 35.1875,
+        "tokens": 5856.8,
+        "rerankInputs": 0,
+        "p50Ms": 687,
+        "p95Ms": 1086,
+        "rerankStatuses": {
+          "disabled": 80
+        }
+      },
+      "hybrid+rerank": {
+        "n": 80,
+        "answerable": 72,
+        "ndcgScored": 71,
+        "recall20": 0.9444444444444444,
+        "recallPool": 0.9583333333333334,
+        "coverage": 0.6805555555555556,
+        "complete": 0.6666666666666666,
+        "ndcg": 0.8448747917398353,
+        "poolSize": 35.1875,
+        "tokens": 5843.475,
+        "rerankInputs": 35.1875,
+        "p50Ms": 2225,
+        "p95Ms": 3050,
+        "rerankStatuses": {
+          "applied": 80
+        }
+      }
+    },
+    "types": {
+      "confusable": {
+        "vector": {
+          "n": 19,
+          "answerable": 19,
+          "ndcgScored": 18,
+          "recall20": 0.8421052631578947,
+          "recallPool": 0.8421052631578947,
+          "coverage": 0.6842105263157895,
+          "complete": 0.6842105263157895,
+          "ndcg": 0.5818119304853704,
+          "poolSize": 20,
+          "tokens": 5846.473684210527,
+          "rerankInputs": 0,
+          "p50Ms": 252,
+          "p95Ms": 372,
+          "rerankStatuses": {
+            "disabled": 19
+          }
+        },
+        "vector+rerank": {
+          "n": 19,
+          "answerable": 19,
+          "ndcgScored": 18,
+          "recall20": 0.8421052631578947,
+          "recallPool": 0.8421052631578947,
+          "coverage": 0.6842105263157895,
+          "complete": 0.6842105263157895,
+          "ndcg": 0.725226326768659,
+          "poolSize": 20,
+          "tokens": 5844.894736842105,
+          "rerankInputs": 20,
+          "p50Ms": 1059,
+          "p95Ms": 3087,
+          "rerankStatuses": {
+            "applied": 19
+          }
+        },
+        "hybrid": {
+          "n": 19,
+          "answerable": 19,
+          "ndcgScored": 18,
+          "recall20": 0.8947368421052632,
+          "recallPool": 0.8947368421052632,
+          "coverage": 0.6842105263157895,
+          "complete": 0.6842105263157895,
+          "ndcg": 0.7539264778418889,
+          "poolSize": 35.578947368421055,
+          "tokens": 5844.368421052632,
+          "rerankInputs": 0,
+          "p50Ms": 661,
+          "p95Ms": 887,
+          "rerankStatuses": {
+            "disabled": 19
+          }
+        },
+        "hybrid+rerank": {
+          "n": 19,
+          "answerable": 19,
+          "ndcgScored": 18,
+          "recall20": 0.8947368421052632,
+          "recallPool": 0.8947368421052632,
+          "coverage": 0.7368421052631579,
+          "complete": 0.7368421052631579,
+          "ndcg": 0.7490358543234307,
+          "poolSize": 35.578947368421055,
+          "tokens": 5854.684210526316,
+          "rerankInputs": 35.578947368421055,
+          "p50Ms": 2238,
+          "p95Ms": 3971,
+          "rerankStatuses": {
+            "applied": 19
+          }
+        }
+      },
+      "insufficient": {
+        "vector": {
+          "n": 8,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 20,
+          "tokens": 5851.25,
+          "rerankInputs": 0,
+          "p50Ms": 234,
+          "p95Ms": 314,
+          "rerankStatuses": {
+            "disabled": 8
+          }
+        },
+        "vector+rerank": {
+          "n": 8,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 20,
+          "tokens": 5835.75,
+          "rerankInputs": 20,
+          "p50Ms": 1156,
+          "p95Ms": 1312,
+          "rerankStatuses": {
+            "applied": 8
+          }
+        },
+        "hybrid": {
+          "n": 8,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 35.75,
+          "tokens": 5806.25,
+          "rerankInputs": 0,
+          "p50Ms": 708,
+          "p95Ms": 892,
+          "rerankStatuses": {
+            "disabled": 8
+          }
+        },
+        "hybrid+rerank": {
+          "n": 8,
+          "answerable": 0,
+          "ndcgScored": 0,
+          "recall20": null,
+          "recallPool": null,
+          "coverage": null,
+          "complete": null,
+          "ndcg": null,
+          "poolSize": 35.75,
+          "tokens": 5840.5,
+          "rerankInputs": 35.75,
+          "p50Ms": 2225,
+          "p95Ms": 2696,
+          "rerankStatuses": {
+            "applied": 8
+          }
+        }
+      },
+      "multi": {
+        "vector": {
+          "n": 15,
+          "answerable": 15,
+          "ndcgScored": 15,
+          "recall20": 0.8,
+          "recallPool": 0.8,
+          "coverage": 0.36666666666666664,
+          "complete": 0.3333333333333333,
+          "ndcg": 0.5785091201313035,
+          "poolSize": 20,
+          "tokens": 5852,
+          "rerankInputs": 0,
+          "p50Ms": 270,
+          "p95Ms": 788,
+          "rerankStatuses": {
+            "disabled": 15
+          }
+        },
+        "vector+rerank": {
+          "n": 15,
+          "answerable": 15,
+          "ndcgScored": 15,
+          "recall20": 0.8,
+          "recallPool": 0.8,
+          "coverage": 0.43333333333333335,
+          "complete": 0.4,
+          "ndcg": 0.7241198366787943,
+          "poolSize": 20,
+          "tokens": 5866.2,
+          "rerankInputs": 20,
+          "p50Ms": 1151,
+          "p95Ms": 2171,
+          "rerankStatuses": {
+            "applied": 15
+          }
+        },
+        "hybrid": {
+          "n": 15,
+          "answerable": 15,
+          "ndcgScored": 15,
+          "recall20": 0.9,
+          "recallPool": 0.9666666666666667,
+          "coverage": 0.43333333333333335,
+          "complete": 0.4,
+          "ndcg": 0.767913062117095,
+          "poolSize": 34.53333333333333,
+          "tokens": 5888.866666666667,
+          "rerankInputs": 0,
+          "p50Ms": 688,
+          "p95Ms": 1333,
+          "rerankStatuses": {
+            "disabled": 15
+          }
+        },
+        "hybrid+rerank": {
+          "n": 15,
+          "answerable": 15,
+          "ndcgScored": 15,
+          "recall20": 0.9,
+          "recallPool": 0.9666666666666667,
+          "coverage": 0.43333333333333335,
+          "complete": 0.4,
+          "ndcg": 0.7971151031459365,
+          "poolSize": 34.53333333333333,
+          "tokens": 5839,
+          "rerankInputs": 34.53333333333333,
+          "p50Ms": 2275,
+          "p95Ms": 2493,
+          "rerankStatuses": {
+            "applied": 15
+          }
+        }
+      },
+      "paraphrase": {
+        "vector": {
+          "n": 18,
+          "answerable": 18,
+          "ndcgScored": 18,
+          "recall20": 0.7777777777777778,
+          "recallPool": 0.7777777777777778,
+          "coverage": 0.6111111111111112,
+          "complete": 0.6111111111111112,
+          "ndcg": 0.5183663297612734,
+          "poolSize": 20,
+          "tokens": 5861.722222222223,
+          "rerankInputs": 0,
+          "p50Ms": 216,
+          "p95Ms": 365,
+          "rerankStatuses": {
+            "disabled": 18
+          }
+        },
+        "vector+rerank": {
+          "n": 18,
+          "answerable": 18,
+          "ndcgScored": 18,
+          "recall20": 0.7777777777777778,
+          "recallPool": 0.7777777777777778,
+          "coverage": 0.6666666666666666,
+          "complete": 0.6666666666666666,
+          "ndcg": 0.7360114526904077,
+          "poolSize": 20,
+          "tokens": 5862.222222222223,
+          "rerankInputs": 20,
+          "p50Ms": 1102,
+          "p95Ms": 1709,
+          "rerankStatuses": {
+            "applied": 18
+          }
+        },
+        "hybrid": {
+          "n": 18,
+          "answerable": 18,
+          "ndcgScored": 18,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.6666666666666666,
+          "complete": 0.6666666666666666,
+          "ndcg": 0.7964707850593945,
+          "poolSize": 35.55555555555556,
+          "tokens": 5875.166666666667,
+          "rerankInputs": 0,
+          "p50Ms": 669,
+          "p95Ms": 1063,
+          "rerankStatuses": {
+            "disabled": 18
+          }
+        },
+        "hybrid+rerank": {
+          "n": 18,
+          "answerable": 18,
+          "ndcgScored": 18,
+          "recall20": 1.0,
+          "recallPool": 1.0,
+          "coverage": 0.7777777777777778,
+          "complete": 0.7777777777777778,
+          "ndcg": 0.9377297723332664,
+          "poolSize": 35.55555555555556,
+          "tokens": 5830.722222222223,
+          "rerankInputs": 35.55555555555556,
+          "p50Ms": 2180,
+          "p95Ms": 3032,
+          "rerankStatuses": {
+            "applied": 18
+          }
+        }
+      },
+      "term": {
+        "vector": {
+          "n": 20,
+          "answerable": 20,
+          "ndcgScored": 20,
+          "recall20": 0.875,
+          "recallPool": 0.875,
+          "coverage": 0.625,
+          "complete": 0.6,
+          "ndcg": 0.7125574369251692,
+          "poolSize": 20,
+          "tokens": 5845.95,
+          "rerankInputs": 0,
+          "p50Ms": 233,
+          "p95Ms": 586,
+          "rerankStatuses": {
+            "disabled": 20
+          }
+        },
+        "vector+rerank": {
+          "n": 20,
+          "answerable": 20,
+          "ndcgScored": 20,
+          "recall20": 0.875,
+          "recallPool": 0.875,
+          "coverage": 0.725,
+          "complete": 0.7,
+          "ndcg": 0.7968737279749352,
+          "poolSize": 20,
+          "tokens": 5843.7,
+          "rerankInputs": 20,
+          "p50Ms": 1111,
+          "p95Ms": 2298,
+          "rerankStatuses": {
+            "applied": 20
+          }
+        },
+        "hybrid": {
+          "n": 20,
+          "answerable": 20,
+          "ndcgScored": 20,
+          "recall20": 0.975,
+          "recallPool": 0.975,
+          "coverage": 0.825,
+          "complete": 0.8,
+          "ndcg": 0.8253463057086022,
+          "poolSize": 34.75,
+          "tokens": 5848.25,
+          "rerankInputs": 0,
+          "p50Ms": 687,
+          "p95Ms": 1364,
+          "rerankStatuses": {
+            "disabled": 20
+          }
+        },
+        "hybrid+rerank": {
+          "n": 20,
+          "answerable": 20,
+          "ndcgScored": 20,
+          "recall20": 0.975,
+          "recallPool": 0.975,
+          "coverage": 0.725,
+          "complete": 0.7,
+          "ndcg": 0.8833801193259355,
+          "poolSize": 34.75,
+          "tokens": 5848.85,
+          "rerankInputs": 34.75,
+          "p50Ms": 2224,
+          "p95Ms": 3516,
+          "rerankStatuses": {
+            "applied": 20
+          }
+        }
+      }
+    },
+    "paired": {
+      "vector+rerank minus vector": {
+        "coverage": {
+          "delta": 0.05555555555555555,
+          "ci95": [
+            -0.034722222222222224,
+            0.1388888888888889
+          ],
+          "win": 8,
+          "loss": 4
+        },
+        "complete": {
+          "delta": 0.05555555555555555,
+          "ci95": [
+            -0.027777777777777776,
+            0.1388888888888889
+          ],
+          "win": 7,
+          "loss": 3
+        },
+        "ndcg": {
+          "delta": 0.146050111479314,
+          "ci95": [
+            0.0843095368976825,
+            0.21379358391577225
+          ],
+          "win": 26,
+          "loss": 9
+        },
+        "recall20": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "loss": 0
+        }
+      },
+      "hybrid+rerank minus hybrid": {
+        "coverage": {
+          "delta": 0.013888888888888888,
+          "ci95": [
+            -0.06944444444444445,
+            0.09722222222222222
+          ],
+          "win": 6,
+          "loss": 5
+        },
+        "complete": {
+          "delta": 0.013888888888888888,
+          "ci95": [
+            -0.06944444444444445,
+            0.09722222222222222
+          ],
+          "win": 5,
+          "loss": 4
+        },
+        "ndcg": {
+          "delta": 0.057089259653193405,
+          "ci95": [
+            -0.006999543631494357,
+            0.12441683854094696
+          ],
+          "win": 21,
+          "loss": 11
+        },
+        "recall20": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "win": 0,
+          "loss": 0
+        }
+      },
+      "hybrid minus vector": {
+        "coverage": {
+          "delta": 0.08333333333333333,
+          "ci95": [
+            0.0,
+            0.1736111111111111
+          ],
+          "win": 9,
+          "loss": 3
+        },
+        "complete": {
+          "delta": 0.08333333333333333,
+          "ci95": [
+            0.0,
+            0.16666666666666666
+          ],
+          "win": 8,
+          "loss": 2
+        },
+        "ndcg": {
+          "delta": 0.18592645849632464,
+          "ci95": [
+            0.12509749420532723,
+            0.25105560931496107
+          ],
+          "win": 36,
+          "loss": 7
+        },
+        "recall20": {
+          "delta": 0.11805555555555555,
+          "ci95": [
+            0.04861111111111111,
+            0.19444444444444445
+          ],
+          "win": 9,
+          "loss": 0
+        }
+      },
+      "hybrid+rerank minus vector+rerank": {
+        "coverage": {
+          "delta": 0.041666666666666664,
+          "ci95": [
+            -0.013888888888888888,
+            0.1111111111111111
+          ],
+          "win": 4,
+          "loss": 1
+        },
+        "complete": {
+          "delta": 0.041666666666666664,
+          "ci95": [
+            -0.013888888888888888,
+            0.1111111111111111
+          ],
+          "win": 4,
+          "loss": 1
+        },
+        "ndcg": {
+          "delta": 0.09696560667020404,
+          "ci95": [
+            0.03260256061990402,
+            0.16704803181710495
+          ],
+          "win": 9,
+          "loss": 6
+        },
+        "recall20": {
+          "delta": 0.11805555555555555,
+          "ci95": [
+            0.04861111111111111,
+            0.19444444444444445
+          ],
+          "win": 9,
+          "loss": 0
+        }
+      }
+    }
+  }
+}

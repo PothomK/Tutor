@@ -1,0 +1,65 @@
+{
+  "id": "A44",
+  "fingerprint": "1520c8ee3193b0544db63c41c3d8eb882faa9232d502ca0aee750e6b9de29ca4",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "声称摘录均未涉及代码搜索，但未指出教材证据不足的具体缺口；两个必讲点均未讲解，且拒答理由与教材实际内容不符，不构成恰当承认证据不足。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "未讲解任何必讲点；虽指出缺失同名符号消歧方法，但未涉及语言服务器补查未解析文件，且以摘录无关为由拒答，未恰当承认教材证据不足。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "未讲解必讲点，仅称摘录无相关材料；未明确承认教材证据不足，也未覆盖补查未解析文件问题。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "未讲解必讲点；虽提及语言服务器补查未解析文件，但未给出教材依据的具体结论，且未恰当承认证据不足。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 885,
+    "completion_tokens": 248,
+    "total_tokens": 1133,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 757
+  }
+}

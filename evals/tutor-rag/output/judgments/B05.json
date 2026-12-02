@@ -1,0 +1,83 @@
+{
+  "id": "B05",
+  "fingerprint": "dd270d23f85353e7e6c0cd2406fdd0dc6887ae5a4f1c94f800772f1af05bae4c",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：全量结果可复用再筛、旧筛选排除B须重查。第二段用S2状态型事件合并来类比，S2原文并未讨论查询结果是否被旧条件裁剪，属于无依据外推，该段不支持。第三段与第一段重复但依据S1成立。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖两个必讲点。队列式处理段依据S3、S4说明安全点与复用/重查时机，成立；任务状态段依据S4、S5成立。教学示例明确标注为假设，且其中教材知识（全量结果可复用、旧筛选排除B须重查）有S1依据，成立。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确。队列式处理段依据S3成立；筛选条件是否下推段依据S1成立。虚构示例明确标注，教材知识有S1依据，成立。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖两个必讲点。安全点与事件队列段依据S3、S4成立。教学示例明确标注，教材知识有S1依据，成立。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3779,
+    "completion_tokens": 344,
+    "total_tokens": 4123,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3651
+  }
+}

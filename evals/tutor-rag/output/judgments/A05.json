@@ -1,0 +1,88 @@
+{
+  "id": "A05",
+  "fingerprint": "c641590010927f0d6b81714dd24bd798339893216094b1b6670d1839e913484b",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "三个必讲点均准确：模型决策与参数、Harness执行后才有真实气温、call_1关联返回值与请求。各段引文均能支撑所述事实；教学示例明确标注虚构且教材知识有据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点全部准确。四步消息流与S1一致；S3温哥华实验的引用准确支撑模型选工具填参、客户端执行回传的分工；虚构示例已标注且机制有据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点全部准确。第二段关于工具调用定义与tool_call_id配对的表述有S1依据；第三段引用S1与S3均能支撑；四步示例与教材原文一致。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点全部准确，且明确天气服务由工具实现访问。各段仅用S4/S5核查，事实均有依据；虚构示例已标注且机制有据。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4384,
+    "completion_tokens": 309,
+    "total_tokens": 4693,
+    "prompt_tokens_details": {
+      "cached_tokens": 4224
+    },
+    "prompt_cache_hit_tokens": 4224,
+    "prompt_cache_miss_tokens": 160
+  }
+}

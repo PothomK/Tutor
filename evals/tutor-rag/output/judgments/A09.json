@@ -1,0 +1,74 @@
+{
+  "id": "A09",
+  "fingerprint": "4fad874399ed39112415d320719c67e7e616a5f6464ca1979d03ed7bc80d36c8",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "材料S1明确给出边界集与保留集的收录内容，并非证据不足；该答案错误地声称材料没有说明，属于不当拒答，必讲点未答。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确解释两集合收录内容；第二段依据S1说明收益与退化对照，成立；第三段把S2的失败类型映射直接说成“放入边界集”，S2并未提及边界集，属无依据推断，记false；示例明确标注虚构且教材知识有S1依据，成立。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；只测单侧风险依据S1成立；虚构示例明确标注且分工符合S1语义，成立。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确解释两集合收录内容；回归对照两方向依据S1成立；虚构示例明确标注且教材知识有依据，成立。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2297,
+    "completion_tokens": 269,
+    "total_tokens": 2566,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 2169
+  }
+}

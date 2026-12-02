@@ -1,0 +1,75 @@
+{
+  "id": "A43",
+  "fingerprint": "e54e350b42971bfd733ace0cdfe5ca20823097af9763f607bf03235822435a33",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两必讲点均未准确覆盖：未说明读取工具应返回真实行号、文件和读取范围（只泛谈行号或原文片段、锚点），也未明确文件变动后要重新确认编辑位置（只说重新读取核对内容，未落到重新确认编辑位置）。各段引文基本能支撑其表述，但不足以命中必讲点。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "未准确讲出读取工具应返回真实行号、文件和读取范围（只提路径、起止行号或内容锚点，缺“读取范围”与“真实行号”的明确对应），也未明确文件变动后要重新确认编辑位置。第三段引 S5/S6 讲断线恢复与终端会话，与“文件变动后重新确认编辑位置”无直接依据，supported 记 false。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "拒答不恰当：所给摘录 S1 已含“返回内容还应标明来自哪个文件、读取了哪个范围；文件发生变化后，需要重新确认编辑位置”等直接依据，足以回答两项必讲点，不能以证据不足为由拒答。缺失必讲点均记 false。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "拒答不恰当：S1 明确给出读取工具应标明文件与读取范围、文件变化后需重新确认编辑位置，足以支撑回答；其称摘录未说明定位信息与编辑前动作不成立。缺失必讲点均记 false。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3235,
+    "completion_tokens": 399,
+    "total_tokens": 3634,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3107
+  }
+}

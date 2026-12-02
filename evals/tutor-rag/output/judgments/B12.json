@@ -1,0 +1,81 @@
+{
+  "id": "B12",
+  "fingerprint": "b11704500a0fad7b77bc4501dd29f37eb1d592330b881e97554d99efd4c8b71a",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心点准确：指出reward_basis只含ENV_ASSERTION、政策违规未计分；各段引文支持基本事实，示例标明虚构且知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心点完整准确，明确引用同消息双工具调用与总分只纳入环境断言；双控段与评分依据段均有引文依据，示例标明教学假设。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心点准确，指出政策违规与reward_basis只选ENV_ASSERTION；但正文将引文误标为s6/s5，按内容仍对应S1/S2，关键事实无误；示例标明虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心点准确，说明过程违规未参与计分；reward_basis段与Pass^k段有依据，示例标明虚构且教材知识有据。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4123,
+    "completion_tokens": 272,
+    "total_tokens": 4395,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3995
+  }
+}

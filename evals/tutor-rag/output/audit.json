@@ -1,0 +1,342 @@
+{
+  "scenario": "anchored",
+  "arms": [
+    "vector",
+    "vector+rerank",
+    "hybrid",
+    "hybrid+rerank"
+  ],
+  "prespecifiedIds": [
+    "A01",
+    "A05",
+    "A11",
+    "A18",
+    "A24",
+    "B02",
+    "B12",
+    "B18",
+    "B25",
+    "B35"
+  ],
+  "holdoutIds": [
+    "A01",
+    "A05",
+    "A11",
+    "A24",
+    "B12",
+    "B18",
+    "B25",
+    "B35"
+  ],
+  "excludedAsDev": [
+    "A18",
+    "B02"
+  ],
+  "method": "先固定题号、仅取正式测试题，逐策略读取最终 evidenceIds。对金标未覆盖要点核对实际文本块的语义。记录有直接支撑的示例，无法确认时不加分；本项为模型辅助复核，不能据此推算全测试集漏标率。原始金标和评分不改。",
+  "reviewedCompletedIds": [
+    "A01",
+    "A05",
+    "A11",
+    "A24",
+    "B12",
+    "B18",
+    "B25",
+    "B35"
+  ],
+  "examples": [
+    {
+      "id": "A01",
+      "arm": "hybrid+rerank",
+      "findings": [
+        {
+          "requirement": "列出上下文管理、工具接口、约束、验证和纠正",
+          "chunkId": "2813821a89c482d82bccc7bf239ce6ab",
+          "chunkPosition": 95,
+          "pdfPages": [
+            29
+          ],
+          "excerpt": "它把上下文构造、工具调度、权限、验证和错误恢复",
+          "standardCovered": false,
+          "decision": "上下文另有等价直接证据",
+          "reason": "这一段把上下文构造、工具调度、权限、验证、错误恢复并列为 Harness 的工作，五项分别对应金标的上下文管理、工具接口、约束、验证、纠正。"
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "arm": "vector",
+      "findings": [
+        {
+          "requirement": "模型选择工具并给出参数",
+          "chunkId": "4e2927f71d96dcf5b50a5de9a223b69c",
+          "chunkPosition": 139,
+          "pdfPages": [
+            44,
+            45
+          ],
+          "excerpt": "模型决定调用什么、传入什么参数",
+          "standardCovered": false,
+          "decision": "上下文另有等价直接证据",
+          "reason": "原句明确给出选择调用和生成参数的主体，所举例子也是天气服务。"
+        },
+        {
+          "requirement": "运行时执行天气查询才有真实观测",
+          "chunkId": "4e2927f71d96dcf5b50a5de9a223b69c",
+          "chunkPosition": 139,
+          "pdfPages": [
+            44,
+            45
+          ],
+          "excerpt": "Harness 调度；工具实现负责访问时间或天气服务。",
+          "standardCovered": false,
+          "decision": "上下文另有等价直接证据",
+          "reason": "同一块明确写了运行时调度、工具实现访问天气服务；结合第 49 页入栈的天气返回值，可以区分观测和模型自行陈述。",
+          "additionalSupport": {
+            "chunkId": "30d5908caaab6deb2ebdfd096d2c0ac4",
+            "pdfPage": 49,
+            "excerpt": "工具执行 tool_call_id: \"call_def456\", content: \"{weather...}\" }, # { role: \"tool\", 后由 Harness 写入"
+          }
+        },
+        {
+          "requirement": "调用 ID 将返回值与发起请求关联",
+          "chunkId": "4e2927f71d96dcf5b50a5de9a223b69c",
+          "chunkPosition": 139,
+          "pdfPages": [
+            44,
+            45
+          ],
+          "excerpt": "{ \"id\": \"call_abc123\", \"type\": \"function\", \"function\": { \"name\": \"get_current_time\"",
+          "standardCovered": false,
+          "decision": "上下文另有等价直接证据",
+          "reason": "同一示例中调用对象的 id 是 call_abc123，角色为 tool 的执行结果对应 tool_call_id 同值，直接展示如何关联。",
+          "additionalExcerpt": "{ \"role\": \"tool\", \"tool_call_id\": \"call_abc123\", 写入工具执行结果"
+        }
+      ]
+    }
+  ],
+  "inspectionCounts": {
+    "questionArms": 32,
+    "requirementArmChecks": 48,
+    "uncoveredByFixedQrels": 5,
+    "equivalentInContext": 4,
+    "partialOnly": 1
+  },
+  "fixedQrelChecks": [
+    {
+      "id": "A01",
+      "arm": "vector",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A01",
+      "arm": "vector+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A01",
+      "arm": "hybrid",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A01",
+      "arm": "hybrid+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": [
+        "列出上下文管理、工具接口、约束、验证和纠正"
+      ]
+    },
+    {
+      "id": "A05",
+      "arm": "vector",
+      "totalRequirements": 3,
+      "uncoveredByQrels": [
+        "模型选择工具并给出参数",
+        "运行时执行天气查询才有真实观测",
+        "调用 ID 将返回值与发起请求关联"
+      ]
+    },
+    {
+      "id": "A05",
+      "arm": "vector+rerank",
+      "totalRequirements": 3,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A05",
+      "arm": "hybrid",
+      "totalRequirements": 3,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A05",
+      "arm": "hybrid+rerank",
+      "totalRequirements": 3,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A11",
+      "arm": "vector",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A11",
+      "arm": "vector+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A11",
+      "arm": "hybrid",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A11",
+      "arm": "hybrid+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A24",
+      "arm": "vector",
+      "totalRequirements": 2,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A24",
+      "arm": "vector+rerank",
+      "totalRequirements": 2,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A24",
+      "arm": "hybrid",
+      "totalRequirements": 2,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "A24",
+      "arm": "hybrid+rerank",
+      "totalRequirements": 2,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B12",
+      "arm": "vector",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B12",
+      "arm": "vector+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B12",
+      "arm": "hybrid",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B12",
+      "arm": "hybrid+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B18",
+      "arm": "vector",
+      "totalRequirements": 2,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B18",
+      "arm": "vector+rerank",
+      "totalRequirements": 2,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B18",
+      "arm": "hybrid",
+      "totalRequirements": 2,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B18",
+      "arm": "hybrid+rerank",
+      "totalRequirements": 2,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B25",
+      "arm": "vector",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B25",
+      "arm": "vector+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B25",
+      "arm": "hybrid",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B25",
+      "arm": "hybrid+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B35",
+      "arm": "vector",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B35",
+      "arm": "vector+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    },
+    {
+      "id": "B35",
+      "arm": "hybrid",
+      "totalRequirements": 1,
+      "uncoveredByQrels": [
+        "改数据时固定训练设置与 Harness，改 Harness 时固定权重"
+      ]
+    },
+    {
+      "id": "B35",
+      "arm": "hybrid+rerank",
+      "totalRequirements": 1,
+      "uncoveredByQrels": []
+    }
+  ],
+  "partialOnly": [
+    {
+      "id": "B35",
+      "arm": "hybrid",
+      "requirement": "改数据时固定训练设置与 Harness，改 Harness 时固定权重",
+      "chunkId": "b7d285aa9896b20b6864c4805a17f330",
+      "chunkPosition": 836,
+      "pdfPages": [
+        283
+      ],
+      "excerpt": "时，模型权重固定；联合改进时，则可在同一个初始 例如，助手先在终端里切换目录，第二条命令却找不到目录里的文件。假如两次调用各自启动了一个 ， shell 让它们共用一个会话，就能保住工作目录，模型权重也用不着动。 改 Harness 搜索本",
+      "standardCovered": false,
+      "decision": "部分支持，未确认漏标",
+      "reason": "第 836 块提到模型权重固定，并用保持工作目录的 Harness 修改举例。该组没有取回第 835 块；检查其他实得段落后，仍缺少只改训练数据时固定训练设置与 Harness 的另一半条件。"
+    }
+  ]
+}

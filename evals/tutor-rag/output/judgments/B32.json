@@ -1,0 +1,84 @@
+{
+  "id": "B32",
+  "fingerprint": "853ea2833572b7df0f9cf8c55b6ed7b7118af62d44df8b98a3aba2f488411f76",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "三个必讲点均未准确覆盖：结果验证未提对账单与实际退款额检查；过程验证未提承诺到账时间、提交状态与时效依据；交付质量验证未结合用户需求判断表达清晰度与替代方案。段落引用基本有据，但核心讲解偏离必讲点。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "同样未覆盖三个必讲点：未讲对账单与实际退款额检查、未讲到账时间与提交状态时效依据、未结合用户需求判断表达清晰度与替代方案。部分段落引用S4、S2有据，但未命中关键点。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "三个必讲点均未准确解释：结果验证未提对账单与实际退款额；过程验证未提承诺到账时间与提交状态时效依据；交付质量验证未结合用户需求判断表达清晰度与替代方案。段落引用有据但未覆盖必讲点。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false,
+        false,
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "拒答样本，无讲解段落，三个必讲点均缺失记false；且所给摘录实际包含结果、过程与交付质量的相关依据，声称证据不足不恰当。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3513,
+    "completion_tokens": 345,
+    "total_tokens": 3858,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3385
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "A16",
+  "fingerprint": "827c3a8bb29749cd110dff7d53113b63873b22a4ebd853b09fb1f3fbc65e0de7",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖“先写何时适用/跳过，再概述能力”，并给出范围与排除条件；各段引文与所述事实一致，教学示例标明虚构且教材知识有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；渐进式披露段引用S1/S4，所述三步加载与目录作用有依据；教学示例标明非原文且路由条件表述正确。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖必讲点；渐进式披露与工具描述段均与引文相符；教学示例标明虚构，内容符合教材路由条件思路。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；渐进式披露段引用S1/S3，所述两层披露与选择职责有依据；常驻信息量段与S3/S5相符；示例标明虚构且合理。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3619,
+    "completion_tokens": 265,
+    "total_tokens": 3884,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3491
+  }
+}

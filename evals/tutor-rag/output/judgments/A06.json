@@ -1,0 +1,61 @@
+{
+  "id": "A06",
+  "fingerprint": "7a1ded4d091fa0045bafb2b8c5c3376b7112cc90734d1abc96126c7a30583100",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "明确承认摘录缺少筛选/通知阈值等实质内容，未给出无依据结论，属恰当指出证据不足。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "指出摘录未给出通知主模型的具体阈值或判据，恰当承认证据不足。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "明确说明缺少设备端到主模型的变更通知条件，恰当承认证据不足。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false
+      ],
+      "supported": [],
+      "appropriateAbstention": false,
+      "note": "指出摘录未说明判断变化值得通知主模型的标准，恰当承认证据不足。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 826,
+    "completion_tokens": 172,
+    "total_tokens": 998,
+    "prompt_tokens_details": {
+      "cached_tokens": 640
+    },
+    "prompt_cache_hit_tokens": 640,
+    "prompt_cache_miss_tokens": 186
+  }
+}

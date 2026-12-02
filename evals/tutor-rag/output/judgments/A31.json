@@ -1,0 +1,80 @@
+{
+  "id": "A31",
+  "fingerprint": "2cfcab7e923a84d9f82c5e65fe32577676556a07bdf6d355d40d19d245c8f552",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确指出事件触发工具，并引用S1说明回调/事件消息唤醒Agent；五类工具分工与教学示例均有依据，示例明确标注为自拟。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确解释事件触发机制及唤醒条件；接入层、事件循环等补充段落均有对应引文支撑，示例标注为虚构。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "将机制归为外部回调/推送式事件触发，语义等价；引用S6、S7说明推送触发与事件循环，去重与确认段落有S8、S9支撑，示例标注为虚构。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明事件触发工具及调度系统唤醒Agent，并正确指出唤醒受原有授权约束；补充段落均有引文依据，教学示例明确标注。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5898,
+    "completion_tokens": 262,
+    "total_tokens": 6160,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5770
+  }
+}

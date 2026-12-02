@@ -1,0 +1,84 @@
+{
+  "id": "B29",
+  "fingerprint": "dad96b0b4558b4d059ec96d29aa66da8ebda00927b51cfb1a4eadc406f7279d0",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确覆盖两个必讲点：结果由验收检查、路径由可观测动作触发；并用工具记录定位覆盖本应先读文件的违规。各段引文与事实一致，教学示例标明虚构且知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确解释，工具记录定位违规动作明确。第二段引S2但内容主要来自S1，不过关键事实仍可由S1支持；教学示例标明非原文。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确覆盖，工具记录定位违规动作清楚。信号可达性段引S2，内容与S2一致；教学示例标明虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确解释，工具记录定位违规动作明确。第三段引S3与S1，轨迹验证器内容有S3依据；教学示例标明非原文。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3231,
+    "completion_tokens": 287,
+    "total_tokens": 3518,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3103
+  }
+}

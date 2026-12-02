@@ -1,0 +1,85 @@
+{
+  "id": "A24",
+  "fingerprint": "6893ecc979430776bea77a9ab70ce288f86397d0445305097e19597581dd0692",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确解释词频饱和与IDF，引用S1核查事实无误；教学示例标明假设且教材知识有依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确；但核心回答和教学示例引用了S2中“蒸馏”例子，S2原文未明确给出该结论，属于用其他段落补证，扣支持性。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "词频饱和与IDF解释准确，引用S1可支持；教学示例标明虚构且教材知识有依据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点准确，词频饱和与IDF公式及负数条件均正确；教学示例标明虚构且教材知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3573,
+    "completion_tokens": 248,
+    "total_tokens": 3821,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3445
+  }
+}

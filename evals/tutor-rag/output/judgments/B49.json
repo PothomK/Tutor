@@ -1,0 +1,53 @@
+{
+  "id": "B49",
+  "fingerprint": "3d9cbe3b1d6d317c5af2fa2667e9f0e73c8989e5c77c50823d72ec3fe71ccf4f",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认摘录缺少浏览器进程峰值物理内存数据，并准确引用S9中的调用次数与耗时，拒答恰当。",
+      "arm": "hybrid+rerank",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "B",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认缺少峰值物理内存数据，引用S9的调用次数与耗时属实，拒答恰当。",
+      "arm": "hybrid",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "C",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认摘录无该实验及内存测量数据，拒答恰当；虽未提及S9已有实验耗时，但不影响证据不足的结论。",
+      "arm": "vector",
+      "status": "insufficient_evidence"
+    },
+    {
+      "label": "D",
+      "correct": [],
+      "supported": [],
+      "appropriateAbstention": true,
+      "note": "明确承认缺少峰值物理内存合计字节数，并准确引用S9的调用次数、耗时与故障，拒答恰当。",
+      "arm": "vector+rerank",
+      "status": "insufficient_evidence"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5317,
+    "completion_tokens": 201,
+    "total_tokens": 5518,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5189
+  }
+}

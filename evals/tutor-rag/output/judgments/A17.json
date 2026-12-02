@@ -1,0 +1,85 @@
+{
+  "id": "A17",
+  "fingerprint": "f0ee28a22fd081ea1d099d2a5927d7033a57e1fc188a63e17e1f993d6e4c2381",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第二点准确：摘要替换历史、归档原文、按索引回查。第一点未讲“用运行时代码维护调用次数和上限”，只把已用次数归入状态栏观测摘要，缺少代码增量维护这一关键条件，记false。各段引文核查基本成立。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一点明确计数/限额由代码增量维护并写入状态栏；第二点明确原话留在完整通话记录、追问时引用有出处。各段引文核查成立，教学示例标注清楚。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一点准确：计数/限额由代码增量维护、直接读取字段；第二点准确：原话保存在完整通话记录，追问时取原文作证据。各段引文核查成立。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一点准确：剩余机会由代码增量维护并放入状态栏；第二点准确：客服原话作为忠实证据保存在原始通话记录，引用时取回该条记录。各段引文核查成立。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3643,
+    "completion_tokens": 316,
+    "total_tokens": 3959,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3515
+  }
+}

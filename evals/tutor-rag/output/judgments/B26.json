@@ -1,0 +1,84 @@
+{
+  "id": "B26",
+  "fingerprint": "3bfeef2cd1aad8121d81d2b5ae52de5b85a79ac090f8b162a29a6dcfccf4b377",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明减组均值后优势为零、无法确定偏向，并给出路径约束/过程奖励/部分进展等替代反馈；各段引文与论述一致，教学示例明确标注且机制有据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确覆盖；组内相对优势段引S1/S2支持，教学示例明确标注为构造且机制符合教材。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确；路径与部分进展段引S3/S1支持；虚构示例明确标注，机制无误。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明零优势与替代反馈；组内归一化段引S4/S2支持，路径信号段引S3/S5支持，示例明确标注虚构。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3736,
+    "completion_tokens": 261,
+    "total_tokens": 3997,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3608
+  }
+}

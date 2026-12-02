@@ -1,0 +1,81 @@
+{
+  "id": "B21",
+  "fingerprint": "65b4589f2726a702e0fe691a81020406b519d4d3e68cefc4ba745265d9cbe870",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明概率越低负对数损失越大，并给出教材例子；各段引文与讲解一致，教学示例标明虚构且原理有据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确解释负对数关系及梯度更新；教学示例标明自拟，数值推导正确，教材示例引用无误。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答正确，但核心段引文标为S5，而S5仅含0.69/1.39片段，未含“概率越低负对数损失越大”及0.25→0.5的完整表述；不过该段其余事实可由S5部分支持，关键点仍准确。第二段引S1支持充分。教学示例标明虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确说明负对数损失与概率的反向关系，并给出教材数值例子；loss masking段引S3支持；教学示例标明虚构且推导正确。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3828,
+    "completion_tokens": 286,
+    "total_tokens": 4114,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3700
+  }
+}

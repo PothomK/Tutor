@@ -1,0 +1,85 @@
+{
+  "id": "B04",
+  "fingerprint": "8eeeb2ed934c1e43bc7cfb8403b7630543145a8407689c820aca0cb4c4c6d826",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确：入站按去重键去重并留痕，出站按幂等键/已发送记录核实、否则转人工。各段引文与论述基本对应，教学示例标明假设且知识有据。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点完整准确，三种进度分离与去重边界讲解清楚；教学示例明确标注非教材事实，知识依据充分。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点均覆盖：入站去重键与任务状态兜底、出站已发送记录/幂等键/待人工确认。引文与段落匹配，示例标注虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "两个必讲点均准确解释，去重边界与回执核实逻辑正确；示例标明自拟，教材知识有依据。",
+      "arm": "vector",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4488,
+    "completion_tokens": 275,
+    "total_tokens": 4763,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 4360
+  }
+}

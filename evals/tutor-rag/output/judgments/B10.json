@@ -1,0 +1,81 @@
+{
+  "id": "B10",
+  "fingerprint": "a03299cddc210e2ec9ad11887fadc1d9369fb1ec689a4ec79e4dcddb5650abfd",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        false
+      ],
+      "supported": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "appropriateAbstention": false,
+      "note": "必讲点要求执行会话在成功、受阻或需提问时回传摘要与读取地址；A只说依靠任务状态与事件通知，未讲回传摘要和读取地址，核心点false。各段引文均未支撑该关键事实，supported全false。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        false
+      ],
+      "supported": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "appropriateAbstention": false,
+      "note": "B主张主会话读任务状态与出站记录获知进展，未提执行会话在成功、受阻或需提问时回传摘要与读取地址，核心点false；各段引文均无该事实，supported全false。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "C准确说明执行会话修好、卡住或要问人时给主会话发消息，附摘要和读取地址（摘要加对象ID），核心点true；各段引文均能支撑相应表述，教学示例也标明虚构。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        false
+      ],
+      "supported": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "appropriateAbstention": false,
+      "note": "D只讲任务状态与事件循环，未提执行会话在成功、受阻或需提问时回传摘要与读取地址，核心点false；各段引文均未支撑该关键事实，supported全false。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5275,
+    "completion_tokens": 325,
+    "total_tokens": 5600,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 5147
+  }
+}

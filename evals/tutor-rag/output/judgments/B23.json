@@ -1,0 +1,81 @@
+{
+  "id": "B23",
+  "fingerprint": "634a10aa320c5313a079d7cead90c6865f0c3cf11fb67809b66c4907dc53c56a",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确区分接口参数用SFT示范、领域术语用Mid-training补语料，符合必讲点；各段引文核查基本成立，教学示例标明虚构且教材原则有据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "明确区分格式/行为问题用SFT示范、术语知识缺口用Mid-training继续语言建模，必讲点通过；loss masking与分工段引文支持充分。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确说明接口参数用SFT示范、领域术语用Mid-training补语料，并给出取舍依据；各段引文核查成立，教学示例标明虚构。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答区分接口参数用SFT示范、领域术语用Mid-training补知识，必讲点通过；各段引文支持关键事实，教学示例标明非教材事实。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4369,
+    "completion_tokens": 271,
+    "total_tokens": 4640,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 4241
+  }
+}

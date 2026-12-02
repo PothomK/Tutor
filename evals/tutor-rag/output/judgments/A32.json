@@ -1,0 +1,81 @@
+{
+  "id": "A32",
+  "fingerprint": "dde4915e621cdcd06a53bfb1c4bc643ca347c0acbb139dda46b275c24c82d9b6",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答准确写明文件名匹配与正文搜索的分工及另一入口，符合必讲点；各段引文核查基本有据，教学示例标明虚构且知识有依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "准确说明find_file按文件名/路径匹配并指向grep_file查正文，满足必讲点；各段事实与所引原文一致，示例标明非原文。",
+      "arm": "hybrid",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "核心回答完整给出文件名搜索说明及正文搜索入口，符合必讲点；第二段引S4仅目录页，但关键事实由S1支撑，整体未误导。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "明确写出文件名匹配与正文搜索的边界及grep_file入口，满足必讲点；各段与引文一致，示例标明教学虚构。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3821,
+    "completion_tokens": 261,
+    "total_tokens": 4082,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "prompt_cache_hit_tokens": 128,
+    "prompt_cache_miss_tokens": 3693
+  }
+}

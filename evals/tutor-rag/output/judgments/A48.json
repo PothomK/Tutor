@@ -1,0 +1,85 @@
+{
+  "id": "A48",
+  "fingerprint": "076b7478ddf9b35797a3743aab7383fbc7b29239d27eff99509de14e27d64938",
+  "model": "deepseek-flash",
+  "grades": [
+    {
+      "label": "A",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一点准确：结果直接进界面、避免逐行复述与token开销。第二点只泛说“需要解释时交给模型”，未按原文限定为“分析原因或总结趋势时只交必要聚合结果”，条件与聚合要求缺失，记false。各段引文核查基本成立；示例为假设教学情境，教材知识有依据。",
+      "arm": "vector+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "B",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一点准确。第二点同样只说“需要模型解释的信息”，未明确“分析趋势或原因”且未限定“必要的聚合结果”，记false。其余段落事实与引文相符，示例标注为虚构且知识有依据。",
+      "arm": "hybrid+rerank",
+      "status": "ready"
+    },
+    {
+      "label": "C",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一点准确。第二点说“需要进一步解释或加工”才让模型读取，未按原文限定为分析原因/总结趋势时交必要聚合结果，条件与聚合要求缺失，记false。各段引文支持其陈述；示例为假设教学情境。",
+      "arm": "vector",
+      "status": "ready"
+    },
+    {
+      "label": "D",
+      "correct": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "appropriateAbstention": false,
+      "note": "第一点准确。第二点仅说“若需解释某条异常，再把少量必要行交给模型”，未明确“分析趋势或原因”且把“必要聚合结果”替换为“少量必要行”，关键条件不符，记false。其余段落与引文一致，示例标注为虚构。",
+      "arm": "hybrid",
+      "status": "ready"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2773,
+    "completion_tokens": 373,
+    "total_tokens": 3146,
+    "prompt_tokens_details": {
+      "cached_tokens": 2560
+    },
+    "prompt_cache_hit_tokens": 2560,
+    "prompt_cache_miss_tokens": 213
+  }
+}
